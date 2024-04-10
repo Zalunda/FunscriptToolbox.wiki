@@ -199,11 +199,11 @@ On the next execution of the tool, the file will be parsed to get the AI transla
      - `IncludeExamples` _(default: true)_: If there is less the MaxPreviousShot available, specify whether to include or not the translation examples in the request (i.e. the first five prompts & responses in the example above).
      - `IncludeContext` _(default: true)_: Specifies whether to include or not the context in the AI request (as defined in the Forced Timings file).
      - `IncludeTalker` _(default: true)_: Specifies whether to include or not the talker in the AI request (as defined in the Forced Timings file).
-     - `ContextTextFormat` _(default: "Context{{<text>}}")_: The format string for how the context text will be included in the prompt.
-     - `TalkerTextFormat` _(default: "Talker{{<text>}}")_: The format string for how the talker text will be included in the prompt.
-     - `OriginalTextFormat` _(default: "Original{{<text>}}")_: The format string for how the original text will be included in the prompt.
-     - `TranslationTextFormat` _(default: "Translation{{<text>}}")_: The format string for how the translation text will be included in the prompt.
-     - `TranslationTextExtractionRegex` _(default: "{+(?<text>[^}]*)")_: The regular expression pattern for extracting translated text from the AI response.
+     - `ContextTextFormat` _(default: "Context{{\<text\>}}")_: The format string for how the context text will be included in the prompt.
+     - `TalkerTextFormat` _(default: "Talker{{\<text\>}}")_: The format string for how the talker text will be included in the prompt.
+     - `OriginalTextFormat` _(default: "Original{{\<text\>}}")_: The format string for how the original text will be included in the prompt.
+     - `TranslationTextFormat` _(default: "Translation{{\<text\>}}")_: The format string for how the translation text will be included in the prompt.
+     - `TranslationTextExtractionRegex` _(default: "{+(?\<text\>[^}]*)")_: The regular expression pattern for extracting translated text from the AI response.
 
 ### Subtitle Outputs
 
