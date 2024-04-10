@@ -109,7 +109,7 @@ On the next execution of the tool, the file will be parsed to get the AI transla
   - `ValidateModelNameInResponse` _(default: false)_: Flag to validate the model name in the API response. Useful for LMStudio to make sure that the server is using the right model.
   - `APIKeyName` _(default: null)_: Name of the API key for authentication. This is the name of the key to read in the '.private.json' file.
   - `TimeOut` _(default: 5:00)_: Timeout duration for the API requests.
-  - `RequestBodyExtension` _(default: null)_: Additional parameters to include in the request body. See the API documentation to see which parameters can be used.
+  - `RequestBodyExtension` _(default: null)_: Additional parameters to include in the request body. Check the documentation for the API (ex. OpenAI, mistral, claude, etc) to see which parameters can be used.
     - Example:
     ```json
     "RequestBodyExtension": {
@@ -168,13 +168,13 @@ On the next execution of the tool, the file will be parsed to get the AI transla
      ]
      ```
    - Parameters:
-     - `MaxItemsInRequest _(default:  20)_: The maximum number of items to include in a single AI request.
-     - `OverlapItemsInRequest _(default: 0)_: The number of items to overlap between consecutive AI requests.
-     - `IncludeStartTime  _(default: true)_: Specifies whether to include the start time in the AI request.
+     - `MaxItemsInRequest` _(default:  20)_: The maximum number of items to include in a single AI request.
+     - `OverlapItemsInRequest` _(default: 0)_: The number of items to overlap between consecutive AI requests.
+     - `IncludeStartTime` _(default: true)_: Specifies whether to include the start time in the AI request.
      - `IncludeContext` _(default: true)_: Specifies whether to include or not the context in the AI request (as defined in the Forcer Timings file).
      - `IncludeTalker` _(default: true)_: Specifies whether to include or not the talker in the AI request (as defined in the Forcer Timings file).
 
-##### AIMessagesHandler: Multishot  (only useful for AIGenericAPI translator translator)
+##### AIMessagesHandler: Multishot  (only useful for AIGenericAPI translator)
 
    - Description: This handler will send requests that contain previous prompts & responses before the real prompt.  
      Only one text will be translated for each request.  
