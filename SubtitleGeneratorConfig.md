@@ -1,7 +1,7 @@
 Here is a general documentation for the different object types, along with brief descriptions of their parameters:
 
 ### SubtitleForcedTimingsParser
-   - Description: Defines patterns for parsing special tags in the "Forced Timings" subtitle file.
+   - Description: Defines patterns for parsing special tags in the "Forced Timings" subtitle file (also known as '.perfect-vad.srt').
    - Parameters:
      - `FileSuffix`: Suffixe for the file to read.
      - `PatternNoVoice`: Pattern for identifying sections with no voice.
