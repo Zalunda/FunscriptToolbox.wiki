@@ -1,1 +1,1 @@
-[SubtitleGeneratorConfig]
+[[SubtitleGeneratorConfig]]
