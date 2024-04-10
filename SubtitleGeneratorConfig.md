@@ -86,7 +86,7 @@ Common parameters for all translators:
 - Additional Parameters:
   - `BaseAddress` _(default: https://api-free.deepl.com)_: Base address of the DeepL API.
   - `APIKeyName` _(default: APIKeyDeepL)_: Name of the API key for authentication. This is the name of the key to read in the '.private.json' file.
-  - `Formalilty` _(default: prefer_less)_: Formality level for the translation (only used some language, see [DeepL documentation](https://developers.deepl.com/docs/api-reference/translate/openapi-spec-for-text-translation) for more information).
+  - `Formalilty` _(default: prefer_less)_: Formality level for the translation (only used for a few languages, see [DeepL documentation](https://developers.deepl.com/docs/api-reference/translate/openapi-spec-for-text-translation) for more information).
   - `NbPerRequest` _(default: 50)_: Number of translations per request.
 
 #### AIChatBot
