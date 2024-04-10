@@ -90,15 +90,15 @@ Common parameters for all translators:
   - `NbPerRequest` _(default: 50)_: Number of translations per request.
 
 #### AIChatBot
-- Description: Configures an AI-based chat bot translator. 
+- Description: Configures an AI-based chatbot translator. 
 - Additional Parameters:
-  - `MessagesHandler`: Configuration for handling messages in the chat bot (see below for the different types).
+  - `MessagesHandler`: Configuration for handling messages in the chatbot (see below for the different types).
 
-This translator will produce files with prompt that needs to be given to an AI.  
+This translator will produce files with the prompt that needs to be given to an AI.  
 For each file, the user will need to (ideally, in order):
 - Copy the prompt from the file and paste it into the chat for an AI.
-- Wait the the AI response.
-- Copy the AI response and paste it over the old content of the file (i.e. replace the content of the file with only the response). 
+- Wait for the the AI response.
+- Copy the AI response and paste it over the old content of the file (i.e., replace the file's content with only the response). 
 On the next execution of the tool, the file will be parsed to get the AI translation, and then soft-deleted (i.e. moved to the debug folder).
 
 #### AIGenericAPI
@@ -123,9 +123,9 @@ On the next execution of the tool, the file will be parsed to get the AI transla
   - `DebugNbRequestsLimit` _(default: null)_: Limit on the number of requests for debugging purposes. For example, you might set the value to 1 and then validate the request/response in the log folder until you are satisfied with the AI response.
   - `MessagesHandler`: Configuration for handling messages in the AI translator (see below for the different types).
 
-This translator will produce files only if the response cannot be automatically parsed.  
-When that happen, the user will need to open the files and manually fix the mistakes (ex. json formatting).  
-On the next execution of the tool, the file will be parsed to get the AI translation, and then soft-deleted if the format is valid.
+This translator will produce files only if the API response cannot be automatically parsed.  
+When that happens, the user needs to open each file and manually fix the mistakes (ex. json formatting).  
+On the next execution of the tool, the file will be parsed to get the AI translation and then soft-deleted if the format is valid.
 
 #### Object referenced by translators
 
@@ -138,22 +138,72 @@ On the next execution of the tool, the file will be parsed to get the AI transla
 ##### AIMessagesHandler (base)
    - Description: These classes handle the creation of requests and handling of responses for the AI-based translation services.
    - Parameters:
-     - `SystemPrompt` (default: null): The system prompt for the AI service.
-     - `FirstUserPrompt` (default: null): The prompt for the first user message (or all messages if OtherUserPrompt is null).
-     - `OtherUserPrompt` (default: null): The prompt for other user messages.
+     - `SystemPrompt` _(default: null)_: The system prompt for the AI service.
+     - `FirstUserPrompt` _(default: null)_: The prompt for the first user message (or all messages if OtherUserPrompt is null).
+     - `OtherUserPrompt` _(default: null)_: The prompt for other user messages.
 
-##### AIMessagesHandler Multishot (AIMessagesHandlerMultishot.cs)
-Inherits from AIMessagesHandler.
+##### AIMessagesHandler: Json
 
-MaxPreviousShot (optional, default: 20): The maximum number of previous shots to include in the AI request.
-IncludeExamples (optional, default: true): Specifies whether to include translation examples in the AI request.
-IncludeContext (optional, default: true): Specifies whether to include context in the AI request.
-IncludeTalker (optional, default: true): Specifies whether to include the talker in the AI request.
-ContextTextFormat (optional, default: "Context{{<text>}}"): The format string for context text.
-TalkerTextFormat (optional, default: "Talker{{<text>}}"): The format string for talker text.
-OriginalTextFormat (optional, default: "Original{{<text>}}"): The format string for original text.
-TranslationTextFormat (optional, default: "Translation{{<text>}}"): The format string for translated text.
-TranslationTextExtractionRegex (optional, default: "{+(?<text>[^}]*)"): The regular expression pattern for extracting translated text from the AI response.
+   - Description: This handler will send requests, formatted as JSON, that contain multiple texts to translate into a single request.  
+     For example, a request might look like this:  
+     ```json  
+     [
+       {
+         "Context": "The whole scene take place in a bedroom with a bunk bed. In this first part, the male participant is alone in the room, in the lower bed and he's getting a phone call.",
+         "Talker": "HisBrother, on the phone",
+         "StartTime": "28.4",
+         "Original": "お兄ちゃん、"
+       },
+       {
+         "Talker": "HisBrother",
+         "StartTime": "30.3",
+         "Original": "今から帰るんだけど、"
+       },
+      {
+         "Talker": "HisBrother",
+         "StartTime": "31.7",
+         "Original": "ちょっと起きてて下さい。"
+       },
+       ...
+     ]
+     ```
+   - Parameters:
+     - `MaxItemsInRequest _(default:  20)_: The maximum number of items to include in a single AI request.
+     - `OverlapItemsInRequest _(default: 0)_: The number of items to overlap between consecutive AI requests.
+     - `IncludeStartTime  _(default: true)_: Specifies whether to include the start time in the AI request.
+     - `IncludeContext` _(default: true)_: Specifies whether to include or not the context in the AI request (as defined in the Forcer Timings file).
+     - `IncludeTalker` _(default: true)_: Specifies whether to include or not the talker in the AI request (as defined in the Forcer Timings file).
+
+##### AIMessagesHandler: Multishot  (only useful for AIGenericAPI translator translator)
+
+   - Description: This handler will send requests that contain previous prompts & responses before the real prompt.  
+     Only one text will be translated for each request.  
+     This is useful for less sophisticated AI to force them to follow a specific pattern.  
+     For example, the request might contain all the messages:  
+     ```  
+     system: <system prompt>
+     user: Original{{これは動画の一部ではありません。}}
+     assistant: Translation{{This is not part of the video,}}
+     user: Original{{これはただの例です...}}
+     assistant: Translation{{it's only an example...}}
+     user: Original{{あなたが理解していることを確認するために、}}
+     assistant: Translation{{to make sure that you understand,}}
+     user: Original{{私があなたに従ってほしい形式です。}}
+     assistant: Translation{{the format that I want you to follow.}}
+     user: Original{{次に提供するテキストは、動画の最初のものです。}}
+     assistant: Translation{{The text I'll provide next is the first one from the video.}}
+     user: Original{{私と寝たい？}}
+     ```
+   - Parameters:
+     - `MaxPreviousShot` _(default: 20)_: The maximum number of previous shots to include in the AI request.
+     - `IncludeExamples` _(default: true)_: If there is less the MaxPreviousShot available, specify whether to include or not the translation examples in the request (i.e. the first five prompts & responses in the example above).
+     - `IncludeContext` _(default: true)_: Specifies whether to include or not the context in the AI request (as defined in the Forcer Timings file).
+     - `IncludeTalker` _(default: true)_: Specifies whether to include or not the talker in the AI request (as defined in the Forcer Timings file).
+     - `ContextTextFormat` _(default: "Context{{<text>}}")_: The format string for how the context text will be included in the prompt.
+     - `TalkerTextFormat` _(default: "Talker{{<text>}}")_: The format string for how the talker text will be included in the prompt.
+     - `OriginalTextFormat` _(default: "Original{{<text>}}")_: The format string for how the original text will be included in the prompt.
+     - `TranslationTextFormat` _(default: "Translation{{<text>}}")_: The format string for how the translation text will be included in the prompt.
+     - `TranslationTextExtractionRegex` _(default: "{+(?<text>[^}]*)")_: The regular expression pattern for extracting translated text from the AI response.
 
 ### Subtitle Outputs
 
