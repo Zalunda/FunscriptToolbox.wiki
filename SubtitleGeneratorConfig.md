@@ -42,15 +42,15 @@ Common parameters for all transcribers:
   - `Translators`: Array of translator configurations to use on this specific transcription (see below for the different types).
 
 #### WhisperFullAudio
-- Description: Configures Whisper-based transcriber for full audio transcription.
+- Description: Configures Whisper-based transcriber for full audio transcription. In this case, the full audio is given to Whisper for transcription.
 
 #### WhisperMergedVADAudio
-- Description: Configures Whisper-based transcriber for merged Voice Activity Detection (VAD) audio segments.
+- Description: Configures Whisper-based transcriber for merged Voice Activity Detection (VAD) audio segments. In this case, a single audio file is generated which contains only the audio segments where someone is talking, separated by silence gaps.
 - Additional Parameters:
   - `SilenceGapDuration` _(default: 0.3)_: Duration for the silence gap between merged audio segments.
 
 #### WhisperSingleVADAudio
-- Description: Configures Whisper-based transcriber for single Voice Activity Detection (VAD) audio segments.
+- Description: Configures Whisper-based transcriber for single Voice Activity Detection (VAD) audio segments. In this case, every audio segment, where someone is talking, is transcribed individually.
 - Additional Parameters:
   - `ExpandStart` _(default: 0.0)_: Duration to expand the audio segment at the start.
   - `ExpandEnd` _(default: 0.0)_: Duration to expand the audio segment at the end.
@@ -97,7 +97,7 @@ Common parameters for all translators:
 This translator will produce files with the prompt that needs to be given to an AI.  
 For each file, the user will need to (ideally, in order):
 - Copy the prompt from the file and paste it into the chat for an AI.
-- Wait for the the AI response.
+- Wait for the AI response.
 - Copy the AI response and paste it over the old content of the file (i.e., replace the file's content with only the response). 
 On the next execution of the tool, the file will be parsed to get the AI translation, and then soft-deleted (i.e. moved to the debug folder).
 
@@ -207,26 +207,24 @@ On the next execution of the tool, the file will be parsed to get the AI transla
 
 ### Subtitle Outputs
 
-#### SubtitleOutput (base)
-- Description: Base class for all subtitle outputs.
-- Parameters:
-  - `Enabled`: Flag to enable/disable the output.
-  - `FileSuffixe`: Suffix to append to the output file name.
+Common parameters for all outputs:
+  - `Enabled` _(default: true)_: Flag to enable/disable the translator.
+  - `FileSuffix` **(required)**: Suffix to append to the output file name.
 
 #### SingleTranslationSrt
 - Description: Configures subtitle output with a single translation.
 - Additional Parameters:
-  - `TranscriptionId`: Identifier of the transcription to use.
-  - `TranslationId`: Identifier of the translation to use.
+  - `TranscriptionId` **(required)**: Identifier of the transcription to use.
+  - `TranslationId` **(required)**: Identifier of the translation to use.
 
 #### MultiTranslationSrt
 - Description: Configures subtitle output with multiple translations.
 - Additional Parameters:
-  - `TranscriptionId`: Identifier of the transcription to use.
-  - `TranslationOrder`: Order of translations to include in the output.
+  - `TranscriptionId` **(required)**: Identifier of the transcription to use.
+  - `TranslationsOrder` **(required)**: Order of translations to include in the output. If the last item is '*', all the unlisted translations will be included at the end.
 
 #### WIPSrt
 - Description: Configures Work In Progress (WIP) subtitle output.
 - Additional Parameters:
-  - `TranscriptionOrder`: Order of transcriptions to include in the output.
-  - `TranslationOrder`: Order of translations to include in the output.
+  - `TranscriptionsOrder` **(required)**: Order of transcriptions to include in the output. If the last item is '*', all the unlisted transcription will be included at the end.
+  - `TranslationsOrder` **(required)**: Order of translations to include in the output.If the last item is '*', all the unlisted translations will be included at the end.
