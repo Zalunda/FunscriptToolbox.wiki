@@ -170,9 +170,9 @@ On the next execution of the tool, the file will be parsed to get the AI transla
    - Parameters:
      - `MaxItemsInRequest` _(default:  20)_: The maximum number of items to include in a single AI request.
      - `OverlapItemsInRequest` _(default: 0)_: The number of items to overlap between consecutive AI requests.
-     - `IncludeStartTime` _(default: true)_: Specifies whether to include the start time in the AI request.
-     - `IncludeContext` _(default: true)_: Specifies whether to include or not the context in the AI request (as defined in the Forcer Timings file).
-     - `IncludeTalker` _(default: true)_: Specifies whether to include or not the talker in the AI request (as defined in the Forcer Timings file).
+     - `IncludeStartTime` _(default: true)_: Specifies whether to include or not the start time in the AI request.
+     - `IncludeContext` _(default: true)_: Specifies whether to include or not the context in the AI request (as defined in the Forced Timings file).
+     - `IncludeTalker` _(default: true)_: Specifies whether to include or not the talker in the AI request (as defined in the Forced Timings file).
 
 ##### AIMessagesHandler: Multishot  (only useful for AIGenericAPI translator)
 
@@ -197,8 +197,8 @@ On the next execution of the tool, the file will be parsed to get the AI transla
    - Parameters:
      - `MaxPreviousShot` _(default: 20)_: The maximum number of previous shots to include in the AI request.
      - `IncludeExamples` _(default: true)_: If there is less the MaxPreviousShot available, specify whether to include or not the translation examples in the request (i.e. the first five prompts & responses in the example above).
-     - `IncludeContext` _(default: true)_: Specifies whether to include or not the context in the AI request (as defined in the Forcer Timings file).
-     - `IncludeTalker` _(default: true)_: Specifies whether to include or not the talker in the AI request (as defined in the Forcer Timings file).
+     - `IncludeContext` _(default: true)_: Specifies whether to include or not the context in the AI request (as defined in the Forced Timings file).
+     - `IncludeTalker` _(default: true)_: Specifies whether to include or not the talker in the AI request (as defined in the Forced Timings file).
      - `ContextTextFormat` _(default: "Context{{<text>}}")_: The format string for how the context text will be included in the prompt.
      - `TalkerTextFormat` _(default: "Talker{{<text>}}")_: The format string for how the talker text will be included in the prompt.
      - `OriginalTextFormat` _(default: "Original{{<text>}}")_: The format string for how the original text will be included in the prompt.
