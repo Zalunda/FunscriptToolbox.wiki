@@ -263,3 +263,8 @@ Common parameters for all outputs:
     If the last item is '*', all the unlisted transcription will be included at the end.
   - `TranslationsOrder` **(required)**: Order of translations to include in the output.  
     If the last item is '*', all the unlisted translations will be included at the end.
+  - `MinimumOverlapPercentage` _(default: 10)_: If a transcription overlaps more than one "forced timing", only consider overlaps greater than this percentage.
+  - `MinimumSubtitleDuration` _(default: 1.5s)_: Expand subtitle duration if they are less than this value.
+  - `MinimumSubtitleDuration` _(default: 0.5s)_: Expand subtitle duration by this value.
+
+
