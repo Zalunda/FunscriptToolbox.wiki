@@ -15,7 +15,7 @@ Here is a general documentation for the different object types, along with brief
      - `PatternScreengrab`: Pattern for extracting screengrab information.  
         Allow to create a subtitle for something written on the screen.  
         The tool **will not** do OCR.  
-        I suggest using "DeepL Windows App" to do OCR/translation and then add ```{Screengrab:\<translated text\>}``` to the subtitle.
+        I suggest using "DeepL Windows App" to do OCR/translation and then add ```{Screengrab:<translated text>}``` to the subtitle.
      - `PatternTalker`: Pattern for extracting talker information.  
         Allow to specify who's talking.  
         Optional. It might help the AI make a better translation if multiple people are talking (ex. MaleA, MaleB, WomanA).
