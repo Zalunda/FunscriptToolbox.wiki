@@ -4,16 +4,30 @@ Here is a general documentation for the different object types, along with brief
    - Description: Defines patterns for parsing special tags in the "Forced Timings" subtitle file (also known as '.perfect-vad.srt').
    - Parameters:
      - `FileSuffix`: Suffixe for the file to read.
-     - `PatternNoVoice`: Pattern for identifying sections with no voice.
-     - `PatternContext`: Pattern for extracting context information.
-     - `PatternScreengrab`: Pattern for extracting screengrab information.
-     - `PatternTalker`: Pattern for extracting talker information.
-     - `PatternAudioNormalization`: Pattern for extracting audio normalization information.
+     - `PatternNoVoice`: Pattern for identifying sections with no voice.   
+        NoVoice is rarely needed.  
+        This is for a case where someone wants to add a 'context' where no one is talking (i.e. only context subtitles).  
+        Adding NoVoice will remove that part from MergedVad/SingleVad.
+     - `PatternContext`: Pattern for extracting context information.  
+        Set the context for the next part of the scene.  
+        This will be included in the prompt given to an AI.  
+        Example: ```{Context:The scene takes place in a bar. A woman accosted the POV-Man and will talk to him, then...}```
+     - `PatternScreengrab`: Pattern for extracting screengrab information.  
+        Allow to create a subtitle for something written on the screen.  
+        The tool **will not** do OCR.  
+        I suggest using "DeepL Windows App" to do OCR/translation and then add ```{Screengrab:\<translated text\>}``` to the subtitle.
+     - `PatternTalker`: Pattern for extracting talker information.  
+        Allow to specify who's talking.  
+        Optional. It might help the AI make a better translation if multiple people are talking (ex. MaleA, MaleB, WomanA).
+     - `PatternAudioNormalization`: Pattern for extracting audio normalization information.  
+        Allow to specify which ffmpeg setting to use for the audio normalization of that part of the scene (until the next setting or the end of the file).  
+        Example: ```{NormAudio:-af "loudnorm=I=-16:TP=-1"}```
 
 ### AudioExtractor
    - Description: Configures the audio extraction process.
    - Parameters:
-     - `DefaultFfmpegWavParameters`: Default FFmpeg parameters for extracting WAV audio. This setting is used only if the "Forced Timings" file does not include any `Audio Normalization` settings.
+     - `DefaultFfmpegWavParameters`: Default FFmpeg parameters for extracting WAV audio.  
+       This setting is used only if the "Forced Timings" file does not include any `Audio Normalization` settings.
 
 ### SharedObjects
    - Description: This does not do anything by itself. It's only a place to define reusable objects that can be referenced multiple times in the configuration.
@@ -39,18 +53,18 @@ Common parameters for all transcribers:
   - `TranscriptionId` **(required)**: Unique identifier for the transcription.
   - `Language` _(default: null)_: Language of the audio (null for auto-detection).
   - `TranscriberTool` **(required)**: Transcriber tool configuration (see below).
-  - `Translators`: Array of translator configurations to use on this specific transcription (see below for the different types).
+  - `Translators`: Array of translator configurations to use for this specific transcription (see below for the different types).
 
 #### WhisperFullAudio
-- Description: Configures Whisper-based transcriber for full audio transcription. In this case, the full audio is given to Whisper for transcription.
+- Description: Whisper-based transcriber for full audio transcription. In this case, the full audio is given to Whisper for transcription.
 
 #### WhisperMergedVADAudio
-- Description: Configures Whisper-based transcriber for merged Voice Activity Detection (VAD) audio segments. In this case, a single audio file is generated which contains only the audio segments where someone is talking, separated by silence gaps.
+- Description: Whisper-based transcriber for merged Voice Activity Detection (VAD) audio segments. In this case, a single audio file is transcribed, containing only the audio segments where someone is talking, separated by silence gaps.
 - Additional Parameters:
-  - `SilenceGapDuration` _(default: 0.3)_: Duration for the silence gap between merged audio segments.
+  - `SilentGapDuration` _(default: 0.3)_: Duration for the silence gap between audio segments.
 
 #### WhisperSingleVADAudio
-- Description: Configures Whisper-based transcriber for single Voice Activity Detection (VAD) audio segments. In this case, every audio segment, where someone is talking, is transcribed individually.
+- Description: Whisper-based transcriber for single Voice Activity Detection (VAD) audio segments. In this case, every audio segment, where someone is talking, is transcribed individually.
 - Additional Parameters:
   - `ExpandStart` _(default: 0.0)_: Duration to expand the audio segment at the start.
   - `ExpandEnd` _(default: 0.0)_: Duration to expand the audio segment at the end.
@@ -63,8 +77,12 @@ Common parameters for all transcribers:
      - `ApplicationFullPath` **(required)**: Path to the Purfview Whisper executable.
      - `AdditionalParameters` _(default: "")_: Additional command-line parameters for Purfview Whisper.
      - `Model` **(required)**: The Whisper model to use for transcription (ex. Large-V2).
-     - `ForceSplitOnComma` _(default: true)_: Flag to force splitting on commas. Sometimes, Whisper might return subtitles with long sentences containing commas. When enabled, this feature will break the sentence into multiple subtitles.
-     - `RedoBlockLargerThen` _(default: true)_: Threshold for redoing transcription blocks larger than the specified duration. Sometimes, Whisper has trouble transcribing a part and will create long subtitles duration (ex. > 30 seconds). When enabled, this will redo a transcription of that section. Usually, the second pass will create shorter subtitles.
+     - `ForceSplitOnComma` _(default: true)_: Flag to force splitting on commas.  
+       Sometimes, Whisper might return subtitles with really long sentences containing commas.  
+       When enabled, this feature will break the sentence into multiple subtitles.
+     - `RedoBlockLargerThen` _(default: true)_: Threshold for redoing transcription blocks larger than the specified duration.  
+       Sometimes, Whisper has trouble transcribing a part and will create long subtitles duration (ex. > 30 seconds). 
+       When enabled, this will redo a transcription of that section. Usually, the second pass will create shorter subtitles.
 
 ### Translators
 
@@ -74,42 +92,53 @@ Common parameters for all translators:
   - `TargetLanguage` _(default: English)_: Target language for translation.
 
 #### GoogleV1API
-- Description: Configures the Google V1 API for translation.
+- Description: Call Google V1 API for translation.
 
 #### DeepLWithFiles
-- Description: Configures the DeepL translator using files.
+- Description: Use DeepL for translation, using files as intermediate.
 - Additional Parameters:
   - `MaximumCharactersPerFile` _(default: 1300)_: Maximum number of characters per file for translation.
 
 #### DeepLAPI
-- Description: Configures the DeepL translator using API.
+- Description: Call DeepL API for translation.
 - Additional Parameters:
   - `BaseAddress` _(default: https://api-free.deepl.com)_: Base address of the DeepL API.
-  - `APIKeyName` _(default: APIKeyDeepL)_: Name of the API key for authentication. This is the name of the key to read in the '.private.json' file.
+  - `APIKeyName` _(default: APIKeyDeepL)_: Name of the API key for authentication.  
+     This is the name of the key to read in the '.private.json' file.
   - `Formalilty` _(default: prefer_less)_: Formality level for the translation (only used for a few languages, see [DeepL documentation](https://developers.deepl.com/docs/api-reference/translate/openapi-spec-for-text-translation) for more information).
   - `NbPerRequest` _(default: 50)_: Number of translations per request.
+- Manual Process:
+  This translator will produce files containing only the text to translate.  
+  For each file, the user will need to:
+  - Copy the whole file content into DeepL Windows App (or web page).
+  - Wait for the translation.
+  - Copy the translation and paste it over the old content of the file (i.e., replace the file's content with only the response).
+  On the next execution of the tool, the files will be parsed to extract the translation, and then soft-deleted (i.e. moved to the debug folder).
 
 #### AIChatBot
-- Description: Configures an AI-based chatbot translator. 
+- Description: Use AI-based chatbot for translation, using files as intermediate.   
 - Additional Parameters:
   - `MessagesHandler`: Configuration for handling messages in the chatbot (see below for the different types).
-
-This translator will produce files with the prompt that needs to be given to an AI.  
-For each file, the user will need to (ideally, in order):
-- Copy the prompt from the file and paste it into the chat for an AI.
-- Wait for the AI response.
-- Copy the AI response and paste it over the old content of the file (i.e., replace the file's content with only the response). 
-On the next execution of the tool, the file will be parsed to get the AI translation, and then soft-deleted (i.e. moved to the debug folder).
+- Manual Process:
+  This translator will produce files containing the prompt to feed an AI.  
+  For each file, the user will need to (ideally, in order):
+  - Copy the prompt from the file and paste it into the chat for an AI.
+  - Wait for the AI response.
+  - Copy the AI response and paste it over the old content of the file (i.e., replace the file's content with only the response). 
+  On the next execution of the tool, the files will be parsed to extract the AI translation, and then soft-deleted (i.e. moved to the debug folder).
 
 #### AIGenericAPI
-- Description: Configures a generic AI-based translator using an API.
+- Description: Call a generic AI-based API for translation (mistral, openAI, local LM Studio, etc).
 - Additional Parameters:
   - `BaseAddress` **(required)**: Base address of the AI translator API.
   - `Model` _(default: null)_: Model to use for translation.
-  - `ValidateModelNameInResponse` _(default: false)_: Flag to validate the model name in the API response. Useful for LMStudio to make sure that the server is using the right model.
-  - `APIKeyName` _(default: null)_: Name of the API key for authentication. This is the name of the key to read in the '.private.json' file.
+  - `ValidateModelNameInResponse` _(default: false)_: Flag to validate the model name in the API response.  
+     This is useful for LMStudio to ensure the server uses the right model.
+  - `APIKeyName` _(default: null)_: Name of the API key for authentication.  
+    This is the name of the key to read in the '.private.json' file.
   - `TimeOut` _(default: 5:00)_: Timeout duration for the API requests.
-  - `RequestBodyExtension` _(default: null)_: Additional parameters to include in the request body. Check the documentation for the API (ex. OpenAI, mistral, claude, etc) to see which parameters can be used.
+  - `RequestBodyExtension` _(default: null)_: Additional parameters to include in the request body.  
+Check the documentation for the API (ex. OpenAI, mistral, claude, etc) to see which parameters can be used in the request body.
     - Example:
     ```json
     "RequestBodyExtension": {
@@ -120,18 +149,21 @@ On the next execution of the tool, the file will be parsed to get the AI transla
             }
           }
      ```
-  - `DebugNbRequestsLimit` _(default: null)_: Limit on the number of requests for debugging purposes. For example, you might set the value to 1 and then validate the request/response in the log folder until you are satisfied with the AI response.
+  - `DebugNbRequestsLimit` _(default: null)_: Limit on the number of requests for debugging purposes.  
+    For example, you might set the value to 1 and then validate the request/response in the log folder until you are satisfied with the AI response.
   - `MessagesHandler`: Configuration for handling messages in the AI translator (see below for the different types).
-
-This translator will produce files only if the API response cannot be automatically parsed.  
-When that happens, the user needs to open each file and manually fix the mistakes (ex. json formatting).  
-On the next execution of the tool, the file will be parsed to get the AI translation and then soft-deleted if the format is valid.
+- Manual Process:
+  This translator will produce files only if the API response cannot be automatically parsed.  
+  Even though the tool can automatically fix some error types in the response (ex. missing comma), some errors might remain.
+  For each file, the user needs to fix the mistake or delete the files, in which case, the request will be resent to the API.  
+  On the next execution of the tool, the files will be parsed to extract the AI translation, and then soft-deleted (i.e. moved to the debug folder).
 
 #### Object referenced by translators
 
 ##### AIPrompt
 
-   - Description: Defines prompts for AI-based translation.
+   - Description: Defines prompts for AI-based translation.  
+     The tool will replace the strings "[TranscriptionLanguage]" and "[TranslationLanguage]" with the right information (ex. Japanese and English). 
    - Parameters:
      - `Lines`: An array of strings representing the lines of the prompt.
 
@@ -140,7 +172,7 @@ On the next execution of the tool, the file will be parsed to get the AI transla
    - Parameters:
      - `SystemPrompt` _(default: null)_: The system prompt for the AI service.
      - `FirstUserPrompt` _(default: null)_: The prompt for the first user message (or all messages if OtherUserPrompt is null).
-     - `OtherUserPrompt` _(default: null)_: The prompt for other user messages.
+     - `OtherUserPrompt` _(default: null)_: The prompt for other user messages (use an empty string if you only want to send a user prompt on the first request).
 
 ##### AIMessagesHandler: Json
 
@@ -149,7 +181,7 @@ On the next execution of the tool, the file will be parsed to get the AI transla
      ```json  
      [
        {
-         "Context": "The whole scene take place in a bedroom with a bunk bed. In this first part, the male participant is alone in the room, in the lower bed and he's getting a phone call.",
+         "Context": "The whole scene takes place in a bedroom with a bunk bed. In this first part, the POV-man is alone in the room, in the lower bed and he's getting a phone call.",
          "Talker": "HisBrother, on the phone",
          "StartTime": "28.4",
          "Original": "お兄ちゃん、"
@@ -179,7 +211,7 @@ On the next execution of the tool, the file will be parsed to get the AI transla
    - Description: This handler will send requests that contain previous prompts & responses before the real prompt.  
      Only one text will be translated for each request.  
      This is useful for less sophisticated AI to force them to follow a specific pattern.  
-     For example, the request might contain all the messages:  
+     For example, a request might contain the following messages:  
      ```  
      system: <system prompt>
      user: Original{{これは動画の一部ではありません。}}
@@ -212,19 +244,22 @@ Common parameters for all outputs:
   - `FileSuffix` **(required)**: Suffix to append to the output file name.
 
 #### SingleTranslationSrt
-- Description: Configures subtitle output with a single translation.
+- Description: Generate a subtitle file with a single translation for a specific transcription.
 - Additional Parameters:
   - `TranscriptionId` **(required)**: Identifier of the transcription to use.
   - `TranslationId` **(required)**: Identifier of the translation to use.
 
 #### MultiTranslationSrt
-- Description: Configures subtitle output with multiple translations.
+- Description: Generate a subtitle file with multiple translations for a specific transcription.
 - Additional Parameters:
   - `TranscriptionId` **(required)**: Identifier of the transcription to use.
-  - `TranslationsOrder` **(required)**: Order of translations to include in the output. If the last item is '*', all the unlisted translations will be included at the end.
+  - `TranslationsOrder` **(required)**: Order of translations to include in the output.  
+    If the last item is '*', all the unlisted translations will be included at the end.
 
 #### WIPSrt
 - Description: Configures Work In Progress (WIP) subtitle output.
 - Additional Parameters:
-  - `TranscriptionsOrder` **(required)**: Order of transcriptions to include in the output. If the last item is '*', all the unlisted transcription will be included at the end.
-  - `TranslationsOrder` **(required)**: Order of translations to include in the output.If the last item is '*', all the unlisted translations will be included at the end.
+  - `TranscriptionsOrder` **(required)**: Order of transcriptions to include in the output.  
+    If the last item is '*', all the unlisted transcription will be included at the end.
+  - `TranslationsOrder` **(required)**: Order of translations to include in the output.  
+    If the last item is '*', all the unlisted translations will be included at the end.
