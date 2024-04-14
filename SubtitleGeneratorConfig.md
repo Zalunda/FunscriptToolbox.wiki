@@ -7,7 +7,7 @@ Here is a general documentation for the different object types, along with brief
      - `PatternNoVoice`: Pattern for identifying sections with no voice.   
         NoVoice is rarely needed.  
         This is for a case where someone wants to add a 'context' where no one is talking (i.e. only context subtitles).  
-        Adding NoVoice will remove that part from MergedVad/SingleVad.
+        Adding NoVoice will remove that part from MergedVad/SingleVad transcriptions.
      - `PatternContext`: Pattern for extracting context information.  
         Set the context for the next part of the scene.  
         This will be included in the prompt given to an AI.  
