@@ -98,6 +98,13 @@ Common parameters for all translators:
 - Description: Use DeepL for translation, using files as intermediate.
 - Additional Parameters:
   - `MaximumCharactersPerFile` _(default: 1300)_: Maximum number of characters per file for translation.
+- Manual Process:
+  This translator will produce files containing only the text to translate.  
+  For each file, the user will need to:
+  - Copy the whole file content into DeepL Windows App (or web page).
+  - Wait for the translation.
+  - Copy the translation and paste it over the old content of the file (i.e., replace the file's content with only the response).
+  On the next execution of the tool, the files will be parsed to extract the translation, and then soft-deleted (i.e. moved to the debug folder).
 
 #### DeepLAPI
 - Description: Call DeepL API for translation.
@@ -107,13 +114,6 @@ Common parameters for all translators:
      This is the name of the key to read in the '.private.json' file.
   - `Formalilty` _(default: prefer_less)_: Formality level for the translation (only used for a few languages, see [DeepL documentation](https://developers.deepl.com/docs/api-reference/translate/openapi-spec-for-text-translation) for more information).
   - `NbPerRequest` _(default: 50)_: Number of translations per request.
-- Manual Process:
-  This translator will produce files containing only the text to translate.  
-  For each file, the user will need to:
-  - Copy the whole file content into DeepL Windows App (or web page).
-  - Wait for the translation.
-  - Copy the translation and paste it over the old content of the file (i.e., replace the file's content with only the response).
-  On the next execution of the tool, the files will be parsed to extract the translation, and then soft-deleted (i.e. moved to the debug folder).
 
 #### AIChatBot
 - Description: Use AI-based chatbot for translation, using files as intermediate.   
