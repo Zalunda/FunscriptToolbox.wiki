@@ -1,4 +1,4 @@
-# How to Use FSTB‐CreateSubtitles
+# How to Use FSTB‐CreateSubtitles use-case folder
 
 ## Initial Setup
 
