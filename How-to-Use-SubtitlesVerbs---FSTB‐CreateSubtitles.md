@@ -1,5 +1,3 @@
-# How to Use FSTB-CreateSubtitles
-
 ## Initial Setup
 
 1. Run `--FSTB-Installation.bat` to create the use-case folder ```FSTB-CreateSubtitles```. Aside from a few batch files, the folder will also contain a configuration file named `--FSTB-SubtitleGeneratorConfig.json`.
