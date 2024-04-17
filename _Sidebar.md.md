@@ -1,4 +1,3 @@
 - [Home](Home)
-- [Audio Sync](AudioSyncVerbs)
 - [How to Use FSTB‐CreateSubtitles](SubtitlesVerbs)
   - [Configuration](SubtitleGeneratorConfig)
