@@ -1,3 +1,3 @@
 - [Home](Home)
-- [How to Use FSTB‐CreateSubtitles](SubtitlesVerbs)
+- [How to Use FSTB‐CreateSubtitles use-case folder](SubtitlesVerbs)
   - [Configuration](SubtitleGeneratorConfig)
