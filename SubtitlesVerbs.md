@@ -54,16 +54,16 @@ Examples:
   - Use Purfview-Whisper to transcribe an audio file containing only the subtitle sections defined in `<video-name>.perfect-vad.srt` (id = `mergedvad`).
   - Use Purfview-Whisper to individually transcribe each subtitle section defined in `<video-name>.perfect-vad.srt` (id = `singlevad`).
   - Translate all the transcriptions to English using Google Translate.
-  - For the 'mergedvad' transcription (usually the best), run an 'AIChatBox' translation by generating files containing the subtitles to be translated.
+  - For the 'mergedvad' transcription (usually the best), run an 'AIChatBox' translator. This translator generates files containing the prompts to give to an AI chat box.
 
 ## Translate with AI (prompt files => translated files)
 
-- Open each generated file (e.g., `SIVR-207-B.TODO-mergedvad-claude-3-haiku-0001.txt`).
-- Copy the prompt from the file and paste it into the chat of an AI (ideally in order, to maintain context between prompts).
+- Open each generated prompt file (e.g., `SIVR-207-B.TODO-mergedvad-claude-3-haiku-0001.txt`).
+- Copy the prompt from the file and paste it into the chat of the right AI (ideally in order, to maintain context between prompts).
 - Wait for the AI's response.
 - Replace the contents of the file with the AI's response.
 
-We recommend using [Poe](https://poe.com/) with claude-3-haiku, as it allows NSFW content within certain guidelines (see [Poe Usage Guidelines](https://poe.com/usage_guidelines)). Note that Haiku & Sonnet models may occasionally refuse to answer due to the nature of the content. From my experience, Opus is less likely to refuse but is only available to paying users and costs more points per request (2000 vs 20/200).
+I recommend using [Poe](https://poe.com/) with claude-3-haiku, as Poe allows NSFW content within certain guidelines (see [Poe Usage Guidelines](https://poe.com/usage_guidelines)) and claude-3 seems to do the best job right now. Note that Haiku & Sonnet models may occasionally refuse to answer due to the nature of the content. From my experience, Opus is less likely to refuse but is only available to paying users and costs more points per request (2000 vs 20/200).
 
 ## Run the Script a Final Time (translated files => .wip.srt)
 
