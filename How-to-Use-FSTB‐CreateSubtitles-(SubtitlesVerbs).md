@@ -22,7 +22,7 @@ By configuring Purfview-Whisper through Subtitle Edit, you ensure that both appl
 
 ## Run the Script (full transcription => .perfect-vad-potential.srt)
 
-- Double-click on `--FSTB-CreateSubtitles.1.4.bat` to start the subtitle creation process.
+- Double-click on `--FSTB-CreateSubtitles.<version>.bat` to start the subtitle creation process.
 - FSTB will automatically:
   - Extract the audio from the video(s).
   - Use Purfview-Whisper to transcribe the full audio (using the Large-V2 model, assuming the audio is in Japanese by default).
@@ -47,7 +47,7 @@ Examples:
 
 ## Run the Script Again (.perfect-vad.srt => prompt files for AI translation)
 
-- Run `--FSTB-CreateSubtitles.1.4.bat` once more.
+- Run `--FSTB-CreateSubtitles.<version>.bat` once more.
 - FSTB will now:
   - Use Purfview-Whisper to transcribe an audio file containing only the subtitle sections defined in `<video-name>.perfect-vad.srt` (id = `mergedvad`).
   - Use Purfview-Whisper to individually transcribe each subtitle section defined in `<video-name>.perfect-vad.srt` (id = `singlevad`).
@@ -65,7 +65,7 @@ We recommend using [Poe](https://poe.com/) with claude-3-haiku, as it allows NSF
 
 ## Run the Script a Final Time (translated files => .wip.srt)
 
-- Run `--FSTB-CreateSubtitles.1.4.bat` one last time.
+- Run `--FSTB-CreateSubtitles.<version>.bat` one last time.
 - FSTB will:
   - Parse the files modified in the previous to extract the AI translations.
   - Generate a file named `<video-name>.wip.srt` containing all the gathered transcription and translation information.
