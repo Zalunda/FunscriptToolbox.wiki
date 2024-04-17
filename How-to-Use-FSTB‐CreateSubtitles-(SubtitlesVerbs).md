@@ -90,4 +90,4 @@ We recommend using [Poe](https://poe.com/) with claude-3-haiku, as it allows NSF
 
 - Save the file, and you're done!
 
-Note: The config file contains many more options for customizing the transcription and translation process. Feel free to explore and enable additional features as needed.
+Note: The config file contains many more options for customizing the transcription and translation process (see [[SubtitleGeneratorConfig]]). Feel free to explore and enable additional features as needed.
