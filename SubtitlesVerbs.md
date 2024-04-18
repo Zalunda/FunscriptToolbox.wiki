@@ -88,7 +88,7 @@ I recommend using [Poe](https://poe.com/) with claude-3-haiku, as Poe allows NSF
     [google] There are three types of exclusive courses.
   ```
 
-  - `[1/2, 36%]` at the end of a transcription line indicates that the transcription overlaps multiple subtitles. In this case, it's the first of two overlapping subtitles, and this subtitle covers 36% of the transcription's length.
+  - `[1/2, 36%]` at the end of a transcription line indicates that the transcription overlaps multiple subtitles. In this case, it's the first of two overlapping subtitles, and this subtitle covers 36% of the transcription's duration.
   - Keep the translation that you prefer.
 
 - Save the file, and you're done!
