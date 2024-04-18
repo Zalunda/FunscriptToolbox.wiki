@@ -2,8 +2,9 @@
 
 ## Initial Setup
 
-1. Run `--FSTB-Installation.bat` to create the use-case folder ```FSTB-CreateSubtitles```. Aside from a few batch files, the folder will also contain a configuration file named `--FSTB-SubtitleGeneratorConfig.json`.
-2. The default configuration should work as is, with one exception: you need to replace `[PathToPurfview]` with the actual path to the Purfview-Whisper application.
+1. Download and install the latest version of [FunscriptToolbox](https://github.com/Zalunda/FunscriptToolbox/releases) somewhere on your machine.
+2. Run `--FSTB-Installation.bat` to create the use-case folder ```FSTB-CreateSubtitles```. Aside from a few batch files, the folder will also contain a configuration file named `--FSTB-SubtitleGeneratorConfig.json`.
+3. The default configuration should work as is, with one exception: you need to replace `[PathToPurfview]` with the actual path to the Purfview-Whisper application.
 
 To set up Purfview-Whisper:
 1. Install [Subtitle Edit](https://www.nikse.dk/subtitleedit) on your computer.
