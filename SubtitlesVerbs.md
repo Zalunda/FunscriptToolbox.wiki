@@ -27,7 +27,7 @@ By configuring Purfview-Whisper through Subtitle Edit, you ensure that both appl
 - Double-click on `--FSTB-CreateSubtitles.<version>.bat` to start the subtitle creation process.
 - FSTB will automatically:
   - Extract the audio from the video(s).
-  - Use Purfview-Whisper to transcribe the full audio (using the Large-V2 model, assuming the audio is in Japanese by default).
+  - Use Purfview-Whisper to transcribe the full audio (using the Large-V2 model).
   - Translate each transcribed subtitle to English using Google Translate (this provides a basic translation to assist with the next step).
   - Generate a new file named `<video-name>.perfect-vad-potential.srt` containing the translated subtitles.
 
@@ -69,7 +69,7 @@ I recommend using [Poe](https://poe.com/) with claude-3-haiku, as Poe allows NSF
 
 - Run `--FSTB-CreateSubtitles.<version>.bat` one last time.
 - FSTB will:
-  - Parse the files modified in the previous to extract the AI translations.
+  - Parse the files modified in the previous step to extract AI translations.
   - Generate a file named `<video-name>.wip.srt` containing all the gathered transcription and translation information.
 
 ## Finalize the Subtitles
