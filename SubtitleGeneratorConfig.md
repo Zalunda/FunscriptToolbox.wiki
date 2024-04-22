@@ -242,6 +242,28 @@ Check the documentation for the API (ex. OpenAI, mistral, claude, etc) to see wh
 Common parameters for all outputs:
   - `Enabled` _(default: true)_: Flag to enable/disable the translator.
   - `FileSuffix` **(required)**: Suffix to append to the output file name.
+  - `SubtitlesToInject` _(default: null)_: Subtitles to inject in the final output. Origin can be `Start` or `End`.  
+    Example:  
+    ```json
+      "SubtitlesToInject": [
+        {
+          "Origin": "Start",
+          "OffsetTime": "00:00:05",
+          "Duration": "00:00:10",
+          "Lines": [
+            "Created using the FunscriptToolbox and SubtitleEdit.",
+            "The initial transcription was generated with Whisper, and the translation was provided by the Claude-3-Opus model.",
+            "Both the transcription and translation underwent manual review and adjustment to improve their accuracy and quality."
+          ]
+        }
+      ]
+    ```
+#### CostReport
+- Description: Write the 'cost' of transcription and translation to the console and/or to a text file.
+- Additional Parameters:
+  - `OutputToConsole` _(default: true)_: Flag to write, or not, to the console.
+  - `IsGlobalTranscriptionReport` _(default: true)_: If true, create a single item for all the transcriptions. If false, create an item for each transcription.
+  - `IsGlobalTranslationReport` _(default: false)_: If true, create a single item for all the translations. If false, create an item for each translation.
 
 #### SingleTranslationSrt
 - Description: Generate a subtitle file with a single translation for a specific transcription.
@@ -263,6 +285,7 @@ Common parameters for all outputs:
     If the last item is '*', all the unlisted transcription will be included at the end.
   - `TranslationsOrder` **(required)**: Order of translations to include in the output.  
     If the last item is '*', all the unlisted translations will be included at the end.
+  - `IncludeExtraTranscriptions` _(default: true)_: Include or not the extra transcriptions (eg. transcriptions don't overlap a forced timings subtitles).
   - `MinimumOverlapPercentage` _(default: 10)_: If a transcription overlaps more than one "forced timing", only consider overlaps greater than this percentage.
   - `MinimumSubtitleDuration` _(default: 1.5s)_: Expand subtitle duration if they are less than this value.
   - `MinimumSubtitleDuration` _(default: 0.5s)_: Expand subtitle duration by this value.
