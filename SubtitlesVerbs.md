@@ -9,13 +9,16 @@
 To set up Purfview-Whisper:
 1. Install [Subtitle Edit](https://www.nikse.dk/subtitleedit) on your computer.
 2. Open Subtitle Edit and navigate to "Video" > "Audio to text (Whisper)".
-3. Select "Purfview's Faster-Whisper" as the Engine. It should ask if you want to "Download" it.
-4. Once the installation is complete, you'll find the Purfview-Whisper application in the following folder:
+3. Select "Purfview's Faster-Whisper" as the Engine. It should ask if you want to "Download" it. Do it.
+4. On the same popup windows, click on "...", select "large-v2", and click "Download". 
+  If you'd like to use other models in FunscriptToolbox, you can download them here.
+  ![image](https://github.com/Zalunda/FunscriptToolbox/assets/8295521/e3bf7255-0086-4c5b-9308-c622607c9b96)
+5. Once the installation is complete, you'll find the Purfview-Whisper application in the following folder:
    `[PathToSubtitleEdit]\Whisper\Purfview-Whisper-Faster`
-5. Copy the full path of ```[PathToSubtitleEdit]\Whisper```.
-6. Open the `--FSTB-SubtitleGeneratorConfig.json` file in a text editor.
-7. Find the line that contains `"ApplicationFullPath": "[PathToPurfview]\\Purfview-Whisper-Faster\\whisper-faster.exe"`.
-8. Replace `[PathToPurfview]` with the path you copied in step 5. Make sure to use double backslashes (`\\`) in the path.
+6. Copy the full path of ```[PathToSubtitleEdit]\Whisper```.
+7. Open the `--FSTB-SubtitleGeneratorConfig.json` file in a text editor.
+8. Find the line that contains `"ApplicationFullPath": "[PathToPurfview]\\Purfview-Whisper-Faster\\whisper-faster.exe"`.
+9. Replace `[PathToPurfview]` with the path you copied in step 5. Make sure to use double backslashes (`\\`) in the path.
 
 By configuring Purfview-Whisper through Subtitle Edit, you ensure that both applications share the same models and settings, providing a consistent experience.
 
@@ -31,6 +34,12 @@ By configuring Purfview-Whisper through Subtitle Edit, you ensure that both appl
   - Use Purfview-Whisper to transcribe the full audio (using the Large-V2 model).
   - Translate each transcribed subtitle to English using Google Translate (this provides a basic translation to assist with the next step).
   - Generate a new file named `<video-name>.perfect-vad-potential.srt` containing the translated subtitles.
+
+If you get this error, make sure that you downloaded the model "large-v2" in SubtitleEdit (see above, in the initial setup):
+```
+An error occurred while transcribing ‘full’:
+Could not find file ‘<path>\20240422230326-full-all.json’.”
+```
 
 ## Refine the Subtitles (.perfect-vad-potential.srt => user modification => .perfect-vad.srt)
 
