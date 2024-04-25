@@ -7,14 +7,19 @@
 3. The default configuration should work as is, with one exception: you need to replace `[PathToPurfview]` with the actual path to the Purfview-Whisper application.
 
 To set up Purfview-Whisper:
-1. Install [Subtitle Edit](https://www.nikse.dk/subtitleedit) on your computer.
+1. Install [Subtitle Edit](https://www.nikse.dk/subtitleedit) on your computer. If nikse.dk doesn't respond, it's also possible to download directly from [github SubtitleEdit releases](https://github.com/SubtitleEdit/subtitleedit/release).
 2. Open Subtitle Edit and navigate to "Video" > "Audio to text (Whisper)".
 3. Select "Purfview's Faster-Whisper" as the Engine. It should ask if you want to "Download" it. Do it.
 4. On the same popup windows, click on "...", select "large-v2", and click "Download". 
   If you'd like to use other models in FunscriptToolbox, you can download them here.
   ![image](https://github.com/Zalunda/FunscriptToolbox/assets/8295521/e3bf7255-0086-4c5b-9308-c622607c9b96)
-5. Once the installation is complete, you'll find the Purfview-Whisper application in the following folder:
-   `[PathToSubtitleEdit]\Whisper\Purfview-Whisper-Faster`
+5.   
+   Once the installation is complete, you'll find the Purfview-Whisper application in the following folder.  
+     If you installed the 'portable' version of SubtitleEdit:  
+        `[PathToSubtitleEdit]\Whisper\Purfview-Whisper-Faster`  
+     If installed using the installer:  
+        `%APPDATA%\Subtitle Edit\Whisper\Purfview-Whisper-Faster` (`%APPDATA%` => `C:\Users\useraccount\AppData\Roaming`)  
+
 6. Copy the full path of ```[PathToSubtitleEdit]\Whisper```.
 7. Open the `--FSTB-SubtitleGeneratorConfig.json` file in a text editor.
 8. Find the line that contains `"ApplicationFullPath": "[PathToPurfview]\\Purfview-Whisper-Faster\\whisper-faster.exe"`.
