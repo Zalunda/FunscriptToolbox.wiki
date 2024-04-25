@@ -7,7 +7,7 @@
 3. The default configuration should work as is, with one exception: you need to replace `[PathToPurfview]` with the actual path to the Purfview-Whisper application.
 
 To set up Purfview-Whisper:
-1. Install [Subtitle Edit](https://www.nikse.dk/subtitleedit) on your computer. If nikse.dk doesn't respond, it's also possible to download directly from [github SubtitleEdit releases](https://github.com/SubtitleEdit/subtitleedit/release).
+1. Install [Subtitle Edit](https://www.nikse.dk/subtitleedit) on your computer. If nikse.dk doesn't respond, it's also possible to download directly from [Releases · SubtitleEdit/subtitleedit · GitHub](https://github.com/SubtitleEdit/subtitleedit/releases).
 2. Open Subtitle Edit and navigate to "Video" > "Audio to text (Whisper)".
 3. Select "Purfview's Faster-Whisper" as the Engine. It should ask if you want to "Download" it. Do it.
 4. On the same popup windows, click on "...", select "large-v2", and click "Download". 
