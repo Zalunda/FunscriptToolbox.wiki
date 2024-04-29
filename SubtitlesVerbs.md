@@ -73,10 +73,11 @@ Examples:
 
 ## Translate with AI (prompt files => translated files)
 
-- Open each generated prompt file (e.g., `SIVR-207-B.TODO-mergedvad-claude-3-haiku-0001.txt`).
-- Copy the prompt from the file and paste it into the chat of the right AI (ideally in order, to maintain context between prompts).
+- Open each generated prompt file (e.g., `SIVR-207-B.TODO-mergedvad-claude-3-haiku-0001.txt`), ideally in a tool like Notepad++.
+- Copy the prompt from the file and paste it into the chat of the right AI.
 - Wait for the AI's response.
 - Replace the contents of the file with the AI's response.
+- Do this for all the prompt files, ideally in order, to maintain context between prompts. 
 
 I recommend using [Poe](https://poe.com/) with claude-3-haiku, as Poe allows NSFW content within certain guidelines (see [Poe Usage Guidelines](https://poe.com/usage_guidelines)) and claude-3 seems to do the best job right now. Note that Haiku & Sonnet models may occasionally refuse to answer due to the nature of the content. From my experience, Opus is less likely to refuse but is only available to paying users and costs more points per request (2000 vs 20/200).
 
@@ -85,12 +86,12 @@ I recommend using [Poe](https://poe.com/) with claude-3-haiku, as Poe allows NSF
 - Run `--FSTB-CreateSubtitles.<version>.bat` one last time.
 - FSTB will:
   - Parse the files modified in the previous step to extract AI translations.
-  - Generate a file named `<video-name>.wip.srt` containing all the gathered transcription and translation information.
+  - Generate a `<video-name>.wip.srt` file containing all the gathered transcription and translation information.
 
 ## Finalize the Subtitles
 
 - Rename `<video-name>.wip.srt` to `<video-name>.srt` and open it in SubtitleEdit.
-- You'll see the transcriptions and translations in a format like this:
+- The file will contain the transcriptions and translations in this format::
 
   ```
   [singlevad] エクスクルーシブコース
@@ -98,12 +99,17 @@ I recommend using [Poe](https://poe.com/) with claude-3-haiku, as Poe allows NSF
   [mergedvad] エクスクルーシブコースの3種類がございます。 [1/2, 36%]
     [claude-3-haiku] or the exclusive package - we have three options.
     [google] There are three types of exclusive courses.
-  [full] エクスクルーシブコースの3種類がございます。 [1/2, 38%]
-    [google] There are three types of exclusive courses.
+  [full,1/3] エクスクルーシブコ
+    [google] There are 
+  [full,2/3] ースの3種類
+    [google] three types
+  [full,3/3] ーがございます。
+    [google] of exclusive courses.
   ```
 
-  - `[1/2, 36%]` at the end of a transcription line indicates that the transcription overlaps multiple subtitles. In this case, it's the first of two overlapping subtitles, and this subtitle covers 36% of the transcription's duration.
-  - Keep the translation you prefer, shorten or adjust it if needed.
+  - `1/3` in the transcription ID (e.g. [full,1/3]) means that multiple transcriptions overlap the current subtitle. Consider splitting the subtitles or concatenating the translations into a single line.
+  - `[1/2, 36%]` at the end of a transcription indicates it overlaps multiple subtitles. Here, it's the first of two overlapping subtitles, and this subtitle covers 36% of the transcription's duration.
+  - Choose the translation you prefer. Shorten or adjust it as needed to fit the timing and flow of the dialogue.
 
 - Save the file, and you're done!
 
