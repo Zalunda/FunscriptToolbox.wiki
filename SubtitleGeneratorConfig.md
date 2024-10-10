@@ -8,6 +8,7 @@ Here is a general documentation for the different object types, along with brief
         NoVoice is rarely needed.  
         This is for a case where someone wants to add a 'context' where no one is talking (i.e. only context subtitles).  
         Adding NoVoice will remove that part from MergedVad/SingleVad transcriptions.
+        Example: ```{NoVoice}```
      - `PatternContext`: Pattern for extracting context information.  
         Set the context for the next part of the scene.  
         This will be included in the prompt given to an AI.  
@@ -15,10 +16,12 @@ Here is a general documentation for the different object types, along with brief
      - `PatternScreengrab`: Pattern for extracting screengrab information.  
         Allow to create a subtitle for something written on the screen.  
         The tool **will not** do OCR.  
-        I suggest using "DeepL Windows App" to do OCR/translation and then add ```{Screengrab:<translated text>}``` to the subtitle.
+        I suggest using one of the AI models supporting images and do OCR/translation and then adding a subtitle.
+        Example: ```{Screengrab:<translated text>}```
      - `PatternTalker`: Pattern for extracting talker information.  
-        Allow to specify who's talking.  
+        Allow to specify who's talking. It can also be used to add context only for that subtitle.
         Optional. It might help the AI make a better translation if multiple people are talking (ex. MaleA, MaleB, WomanA).
+        Example: ```{Talker:Woman, while removing her bra}```
      - `PatternAudioNormalization`: Pattern for extracting audio normalization information.  
         Allow to specify which ffmpeg setting to use for the audio normalization of that part of the scene (until the next setting or the end of the file).  
         Example: ```{NormAudio:-af "loudnorm=I=-16:TP=-1"}```
@@ -53,18 +56,18 @@ Common parameters for all transcribers:
   - `TranscriptionId` **(required)**: Unique identifier for the transcription.
   - `Language` _(default: null)_: Language of the audio (null for auto-detection).
   - `TranscriberTool` **(required)**: Transcriber tool configuration (see below).
-  - `Translators`: Array of translator configurations to use for this specific transcription (see below for the different types).
+  - `Translators`: Array of translator configurations for this specific transcription (see below for the different types).
 
-#### WhisperFullAudio
-- Description: Whisper-based transcriber for full audio transcription. In this case, the full audio is given to Whisper for transcription.
+#### FullAudio
+- Description: Transcriber for full audio transcription. In this case, the full audio is given to the TranscriberTool for transcription.
 
-#### WhisperMergedVADAudio
-- Description: Whisper-based transcriber for merged Voice Activity Detection (VAD) audio segments. In this case, a single audio file is transcribed, containing only the audio segments where someone is talking, separated by silence gaps.
+#### MergedVADAudio
+- Description: Transcriber for merged Voice Activity Detection (VAD) audio segments. In this case, a single audio file is transcribed, containing only the audio segments where someone is talking, separated by silence gaps.
 - Additional Parameters:
   - `SilentGapDuration` _(default: 0.3)_: Duration for the silence gap between audio segments.
 
-#### WhisperSingleVADAudio
-- Description: Whisper-based transcriber for single Voice Activity Detection (VAD) audio segments. In this case, every audio segment, where someone is talking, is transcribed individually.
+#### SingleVADAudio
+- Description: Transcriber for single Voice Activity Detection (VAD) audio segments. In this case, every audio segment, where someone is talking, is transcribed individually.
 - Additional Parameters:
   - `ExpandStart` _(default: 0.0)_: Duration to expand the audio segment at the start.
   - `ExpandEnd` _(default: 0.0)_: Duration to expand the audio segment at the end.
@@ -83,6 +86,17 @@ Common parameters for all transcribers:
      - `RedoBlockLargerThen` _(default: true)_: Threshold for redoing transcription blocks larger than the specified duration.  
        Sometimes, Whisper has trouble transcribing a part and will create long subtitles duration (ex. > 30 seconds). 
        When enabled, this will redo a transcription of that section. Usually, the second pass will create shorter subtitles.
+     - `IgnoreSubtitleShorterThen` _(default: 0.020)_: Threshold mostly to remove subtitle with a duration a 0.00s that are sometime created by whisper.
+
+##### TranscriberTool: ExternalSrt
+   - Description: Configures an external transcription tool.  
+     This can be used to import an existing subtitle file into the process, or to transcribe using an external tool like "CapCut".
+   - Parameters:
+      - None.
+   - Manual Process:  
+     This translator tool will produce .wav file for all the audio that needs to be transcribed (usually only one).  
+     The user has to create a file with the same name with the extension `.srt` instead of `wav`.  
+     For example, `PRVR-039-A.TODO-import-00001.wav` => `PRVR-039-A.TODO-import-00001.srt`  
 
 ### Translators
 
@@ -119,7 +133,7 @@ Common parameters for all translators:
 - Description: Use AI-based chatbot for translation, using files as intermediate.   
 - Additional Parameters:
   - `MessagesHandler`: Configuration for handling messages in the chatbot (see below for the different types).
-- Manual Process:
+- Manual Process:  
   This translator will produce files containing the prompt to feed an AI.  
   For each file, the user will need to (ideally, in order):
   - Copy the prompt from the file and paste it into the chat for an AI.
@@ -152,7 +166,7 @@ Check the documentation for the API (ex. OpenAI, mistral, claude, etc) to see wh
   - `DebugNbRequestsLimit` _(default: null)_: Limit on the number of requests for debugging purposes.  
     For example, you might set the value to 1 and then validate the request/response in the log folder until you are satisfied with the AI response.
   - `MessagesHandler`: Configuration for handling messages in the AI translator (see below for the different types).
-- Manual Process:
+- Manual Process:  
   This translator will produce files only if the API response cannot be automatically parsed.  
   Even though the tool can automatically fix some error types in the response (ex. missing comma), some errors might remain.
   For each file, the user needs to fix the mistake or delete the files, in which case, the request will be resent to the API.  
@@ -205,6 +219,18 @@ Check the documentation for the API (ex. OpenAI, mistral, claude, etc) to see wh
      - `IncludeStartTime` _(default: true)_: Specifies whether to include or not the start time in the AI request.
      - `IncludeContext` _(default: true)_: Specifies whether to include or not the context in the AI request (as defined in the Forced Timings file).
      - `IncludeTalker` _(default: true)_: Specifies whether to include or not the talker in the AI request (as defined in the Forced Timings file).
+     - `PreviousTranslationId` _(default: null)_: Specifies the Id of another translation. The request will then also contain a field "PreviousTranslation". `FirstUserPrompt` should be used to give instructions to the AI.  
+       For example:  
+       ```json 
+       "FirstUserPrompt": {
+              "Lines": [
+		  "I would like you to refine the translations.",
+		  "Make sure that the translation feels natural and sound like something someone would really say in the current context of the scene.",
+		  "And if they say basicly the same thing multiple times (ex. are you about to cum, you came, look at how much you came, it's so good), try to find interesting way to say it.",
+		  "Don't expand. Your new translation length should still be inline with the original text, just more natural sounding."
+              ]
+            },
+     ```
 
 ##### AIMessagesHandler: Multishot  (only useful for AIGenericAPI translator)
 
@@ -265,6 +291,12 @@ Common parameters for all outputs:
   - `IsGlobalTranscriptionReport` _(default: true)_: If true, create a single item for all the transcriptions. If false, create an item for each transcription.
   - `IsGlobalTranslationReport` _(default: false)_: If true, create a single item for all the translations. If false, create an item for each translation.
 
+#### SubtitleOutputWav 
+- Description: Write a wav file.
+- Additional Parameters:
+  - `FfmpegWavParameters` _(default: null)_: FFmpeg parameters to use for the wav file. For example:  
+  ```"FfmpegWavParameters": "-af \"highpass=f=1000,loudnorm=I=-16:TP=-1\""```
+
 #### SingleTranslationSrt
 - Description: Generate a subtitle file with a single translation for a specific transcription.
 - Additional Parameters:
@@ -289,5 +321,6 @@ Common parameters for all outputs:
   - `MinimumOverlapPercentage` _(default: 10)_: If a transcription overlaps more than one "forced timing", only consider overlaps greater than this percentage.
   - `MinimumSubtitleDuration` _(default: 1.5s)_: Expand subtitle duration if they are less than this value.
   - `MinimumSubtitleDuration` _(default: 0.5s)_: Expand subtitle duration by this value.
+  - `AutoSelectSingleChoice` _(default: false)_: If only a single translation is available for a given subtitle, set the text to only that translation.
 
 
