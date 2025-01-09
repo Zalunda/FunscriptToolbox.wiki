@@ -22,7 +22,7 @@ To set up Purfview-Whisper:
 
 6. Copy the full path of ```[PathToSubtitleEdit]\Whisper```.
 7. Open the `--FSTB-SubtitleGeneratorConfig.json` file in a text editor.
-8. Find the line that contains `"ApplicationFullPath": "[PathToPurfview]\\Purfview-Whisper-Faster\\whisper-faster.exe"`.
+8. Find the line that contains `"ApplicationFullPath": "[PathToPurfview]\\Purfview-Whisper-Faster\\whisper-faster.exe"` (might need to be changed to `faster-whisper-xxl.exe` too).
 9. Replace `[PathToPurfview]` with the path you copied in step 5. Make sure to use double backslashes (`\\`) in the path.
 
 By configuring Purfview-Whisper through Subtitle Edit, you ensure that both applications share the same models and settings, providing a consistent experience.
