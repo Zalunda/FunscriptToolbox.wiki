@@ -47,7 +47,7 @@ Here is a general documentation for the different object types, along with brief
      ```
      This object can be referenced using `{ "$ref": "TranslatorGoogleV1" }` in other parts of the configuration.
 
-The `SharedObjects` section allows for modular and reusable configuration by defining objects that can be referenced multiple times. This helps in maintaining consistency and reducing duplication in the configuration.
+The `SharedObjects` section allows for modular and reusable configuration by defining objects that can be referenced multiple times. This helps maintain consistency and reduce duplication in the configuration.
 
 ### Transcribers
 
@@ -65,12 +65,14 @@ Common parameters for all transcribers:
 - Description: Transcriber for merged Voice Activity Detection (VAD) audio segments. In this case, a single audio file is transcribed, containing only the audio segments where someone is talking, separated by silence gaps.
 - Additional Parameters:
   - `SilentGapDuration` _(default: 0.3)_: Duration for the silence gap between audio segments.
+  - `UseTimingsFromId` _(default: null)_: By default, the merged vad is created from the timing found in the "Forced Timings" subtitle file (also known as '.perfect-vad.srt'). With this parameter, it's possible to use the timings for another transcription.
 
 #### SingleVADAudio
 - Description: Transcriber for single Voice Activity Detection (VAD) audio segments. In this case, every audio segment, where someone is talking, is transcribed individually.
 - Additional Parameters:
   - `ExpandStart` _(default: 0.0)_: Duration to expand the audio segment at the start.
   - `ExpandEnd` _(default: 0.0)_: Duration to expand the audio segment at the end.
+  - `UseTimingsFromId` _(default: null)_: By default, the merged vad is created from the timing found in the "Forced Timings" subtitle file (also known as '.perfect-vad.srt'). With this parameter, it's possible to use the timings for another transcription.
 
 #### Object referenced by transcribers
 
@@ -117,7 +119,7 @@ Common parameters for all translators:
   For each file, the user will need to:
   - Copy the whole file content into DeepL Windows App (or web page).
   - Wait for the translation.
-  - Copy the translation and paste it over the old content of the file (i.e., replace the file's content with only the response).
+  - Copy the translation and paste it over the old file content (i.e., replace the file's content with only the response).
   On the next execution of the tool, the files will be parsed to extract the translation, and then soft-deleted (i.e. moved to the debug folder).
 
 #### DeepLAPI
@@ -139,7 +141,7 @@ Common parameters for all translators:
   - Copy the prompt from the file and paste it into the chat for an AI.
   - Wait for the AI response.
   - Copy the AI response and paste it over the old content of the file (i.e., replace the file's content with only the response). 
-  On the next execution of the tool, the files will be parsed to extract the AI translation, and then soft-deleted (i.e. moved to the debug folder).
+  On the next tool execution, the files will be parsed to extract the AI translation and then soft-deleted (i.e., moved to the debug folder).
 
 #### AIGenericAPI
 - Description: Call a generic AI-based API for translation (mistral, openAI, local LM Studio, etc).
@@ -170,7 +172,7 @@ Check the documentation for the API (ex. OpenAI, mistral, claude, etc) to see wh
   This translator will produce files only if the API response cannot be automatically parsed.  
   Even though the tool can automatically fix some error types in the response (ex. missing comma), some errors might remain.
   For each file, the user needs to fix the mistake or delete the files, in which case, the request will be resent to the API.  
-  On the next execution of the tool, the files will be parsed to extract the AI translation, and then soft-deleted (i.e. moved to the debug folder).
+  On the next tool execution, the files will be parsed to extract the AI translation, and then soft-deleted (i.e. moved to the debug folder).
 
 #### Object referenced by translators
 
@@ -225,8 +227,8 @@ Check the documentation for the API (ex. OpenAI, mistral, claude, etc) to see wh
        "FirstUserPrompt": {
               "Lines": [
 		  "I would like you to refine the translations.",
-		  "Make sure that the translation feels natural and sound like something someone would really say in the current context of the scene.",
-		  "And if they say basicly the same thing multiple times (ex. are you about to cum, you came, look at how much you came, it's so good), try to find interesting way to say it.",
+		  "Make sure that the translation feels natural and sounds like something someone would really say in the current context of the scene.",
+		  "And if they say basically the same thing multiple times (ex. are you about to cum, you came, look at how much you came, it's so good), try to find an interesting way to say it.",
 		  "Don't expand. Your new translation length should still be inline with the original text, just more natural sounding."
               ]
             },
@@ -323,4 +325,9 @@ Common parameters for all outputs:
   - `MinimumSubtitleDuration` _(default: 0.5s)_: Expand subtitle duration by this value.
   - `AutoSelectSingleChoice` _(default: false)_: If only a single translation is available for a given subtitle, set the text to only that translation.
 
+#### TrainingData
+- Description: Configures Training data JSON output. The idea for this output is to import the final .srt file, redo the transcription for the timings from that file, and produce a single JSON file that contains the original text and the translation/final human adjustments. Those files could be used to train an AI. 
+- Additional Parameters:
+  - `ImportId` **(required)**: Id of the import transcription.
+  - `MergedVadId` **(required)**: Id of the merged vad transcription.
 
