@@ -221,6 +221,7 @@ Check the documentation for the API (ex. OpenAI, mistral, claude, etc) to see wh
      - `IncludeStartTime` _(default: true)_: Specifies whether to include or not the start time in the AI request.
      - `IncludeContext` _(default: true)_: Specifies whether to include or not the context in the AI request (as defined in the Forced Timings file).
      - `IncludeTalker` _(default: true)_: Specifies whether to include or not the talker in the AI request (as defined in the Forced Timings file).
+     - `IncludeParts` _(default: false)_: Specifies whether to include or not Parts in the AI request when a transcribed Text overlaps multiple timings (from the Forced Timings file).
      - `PreviousTranslationId` _(default: null)_: Specifies the Id of another translation. The request will then also contain a field "PreviousTranslation". `FirstUserPrompt` should be used to give instructions to the AI.  
        For example:  
        ```json 
