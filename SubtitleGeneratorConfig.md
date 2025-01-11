@@ -94,7 +94,7 @@ Common parameters for all transcribers:
    - Description: Configures an external transcription tool.  
      This can be used to import an existing subtitle file into the process, or to transcribe using an external tool like "CapCut".
    - Parameters:
-      - None.
+      - `OverrideFileSuffixe` _(default: null)_: By default, the translator tool will expect you to create a file like `<filename>.TODO-import-00001.srt` and then delete the file when it's provided. With this parameter, and only when there is a single audio to transcribe, you can change the file name to `<filename><OverrideFileSuffixe>` (ex. "SIVR-1245.srt"). In that case, the .srt file will not be deleted. 
    - Manual Process:  
      This translator tool will produce .wav file for all the audio that needs to be transcribed (usually only one).  
      The user has to create a file with the same name with the extension `.srt` instead of `wav`.  
@@ -329,6 +329,6 @@ Common parameters for all outputs:
 #### TrainingData
 - Description: Configures Training data JSON output. The idea for this output is to import the final .srt file, redo the transcription for the timings from that file, and produce a single JSON file that contains the original text and the translation/final human adjustments. Those files could be used to train an AI. 
 - Additional Parameters:
-  - `ImportId` **(required)**: Id of the import transcription.
+  - `SrtSuffix` **(required)**: File suffix for the final `.srt` file. This file will be reloaded on every execution. So it's possible to refresh the training data after changing some text in the file.
   - `MergedVadId` **(required)**: Id of the merged vad transcription.
 
