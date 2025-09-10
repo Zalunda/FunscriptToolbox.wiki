@@ -31,22 +31,22 @@ Now, simply use the merged file (`my-video-merged.mp4`) as your source video and
 Once you have your final, polished subtitle file (e.g., `my-video-merged.srt`), FunscriptToolbox can automatically split it back into parts that synchronize with the original video files.
 
 Start a command prompt using `--FSTB-GenericCmd.1.1.bat` then run the following command from the command line in your working directory. This single command will process all parts at once.
-```
-FunscriptToolbox.exe as.cfs -i my-video-merged.mp4 -o "my-video-part-*.mp4"```
+
+```FunscriptToolbox.exe as.cfs -i my-video-merged.mp4 -o "my-video-part-*.mp4"```
 *   The `-i` flag specifies the source video, whose associated `.srt` file will be used as the master subtitle track.
 *   The `-o` flag uses a wildcard (`*`) to specify all the original, shorter video files that should be used as synchronization targets.
 
 The tool will automatically find `my-video-merged.srt` and generate perfectly timed subtitle files for each of the original parts (e.g., `my-video-part-a.srt`, `my-video-part-b.srt`, etc.).
 
-**⚠️ Warning: Injected Subtitles and Splitting**
-
-Please be aware that the `SubtitlesToInject` feature (used for adding credits or disclaimers) operates on the single, merged video file *before* the splitting process occurs.
-
-As a result:
-*   Subtitles injected at the **`Start`** will only appear in the final `.srt` file for the **first part** (e.g., `my-video-part-a.srt`).
-*   Subtitles injected at the **`End`** will only appear in the final `.srt` file for the **last part**.
-
-If you want these subtitles to appear in every individual video part, you will need to **manually add them** to the `.srt` files for the other parts after the splitting is complete.
+> **⚠️ Warning: Injected Subtitles and Splitting**
+> 
+> Please be aware that the `SubtitlesToInject` feature (used for adding credits or disclaimers) operates on the single, merged video file *before* the splitting process occurs.
+> 
+> As a result:
+> *   Subtitles injected at the **`Start`** will only appear in the final `.srt` file for the **first part** (e.g., `my-video-part-a.srt`).
+> *   Subtitles injected at the **`End`** will only appear in the final `.srt` file for the **last part**.
+> 
+> If you want these subtitles to appear in every individual video part, you will need to **manually add them** to the `.srt` files for the other parts after the splitting is complete.
 
 ---
 
