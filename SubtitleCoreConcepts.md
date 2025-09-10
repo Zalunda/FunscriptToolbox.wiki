@@ -1,3 +1,5 @@
+# Core Concepts
+
 Welcome to the conceptual guide for the FunscriptToolbox subtitle engine. While other pages explain *what* each worker does, this page explains the fundamental building blocks and principles that the entire system is built upon. Understanding these core concepts will make the workflow and the structure of the configuration files much clearer.
 
 ### 1. Timed Item (or Timed Segment)
