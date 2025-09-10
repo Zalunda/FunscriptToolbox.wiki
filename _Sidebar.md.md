@@ -9,8 +9,8 @@
     *   [Core Concepts](Core-Concepts)
     *   [Audio Extractors](Configuration-Audio-Extractors)
     *   [Transcribers](Configuration-Transcribers)
-    *   [Translators](Configuration-Translators)
-    *   [Outputs](Configuration-Outputs)
+    *   [Translators](Configuration:-Translators)
+    *   [Outputs](Configuration:-Outputs)
     *   [Metadata Aggregation](Configuration-Metadata-Aggregation)
     *   [The AI Process (AIEngine & AIOptions)](Configuration-The-AI-Process)
 *   **Advanced Topics**
