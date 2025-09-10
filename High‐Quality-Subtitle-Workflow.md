@@ -1,6 +1,6 @@
 This guide outlines the recommended multi-stage process for using the FunscriptToolbox subtitle engine to transform a raw video file into a polished, professional-grade subtitle file.
 
-> **A Note on Multi-Part Videos:** For the best possible quality, it is highly recommended that you first merge any split video files (e.g., `part-a`, `part-b`) into a single, complete video before starting this workflow. Processing a single file gives the AI full context of the entire scene, leading to more consistent and contextually-aware translations. For detailed instructions on how to do this, please see the **[[Handling Multi-Part Videos]]** guide.
+> **A Note on Multi-Part Videos:** For the best possible quality, it is highly recommended that you first merge any split video files (e.g., `part-a`, `part-b`) into a single, complete video before starting this workflow. Processing a single file gives the AI full context of the entire scene, leading to more consistent and contextually-aware translations. For detailed instructions on how to do this, please see the **[[Handling-Multi-Part-Videos]]** guide.
 
 The core philosophy is to combine the strengths of automated tools (like local transcription) with the contextual understanding of AI models, while always providing opportunities for crucial manual review and correction. This is not a simple one-click solution, but a semi-automated pipeline that gives you control at critical stages to ensure the highest quality output.
 
