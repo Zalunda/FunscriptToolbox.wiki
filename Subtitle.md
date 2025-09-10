@@ -69,8 +69,10 @@ To ensure FunscriptToolbox can perform local transcriptions, you need to tell it
 
 Now that you're set up, you are ready to start creating subtitles. The recommended process depends on your quality goals.
 
-*   **[SubtitleWorkflowHighQuality](High-Quality Subtitle Workflow)**
+*   **[High-Quality Subtitle Workflow](SubtitleWorkflowHighQuality)**
     *   This is the recommended, multi-stage process for achieving the best possible results. It involves iterative steps of automated processing and manual refinement.
+
+
 
 ---
 
@@ -78,10 +80,11 @@ Now that you're set up, you are ready to start creating subtitles. The recommend
 
 The default configuration is a great starting point, but you can customize every aspect of the pipeline to suit your needs. The links below will take you to detailed documentation for each major component of the configuration file.
 
-*   **[SubtitleConfig](Understanding the Configuration File)**
-*   **[SubtitleConfigInfraMetadataAggregation](Configuration: Metadata Aggregation]]**
-*   **[SubtitleConfigInfraAIProcess](Configuration: The AI Process (AIEngine & AIOptions))**
-*   **[SubtitleConfigWorkersAudioExtractors](Configuration: Audio Extractors)**
-*   **[SubtitleConfigWorkersTranscribers](Configuration: Transcribers)**
-*   **[SubtitleConfigWorkersTranslators](Configuration: Translators)**
-*   **[SubtitleConfigWorkersOutputs](Configuration: Outputs)**
+*   **[Understanding the Configuration File](SubtitleConfig)**
+*   **[Metadata Aggregation](SubtitleConfigInfraMetadataAggregation)**
+*   **[The AI Process (AIEngine & AIOptions)](SubtitleConfigInfraAIProcess)**
+*   **[Workers: Audio Extractors](SubtitleConfigWorkersAudioExtractors)**
+*   **[Workers: Transcribers](SubtitleConfigWorkersTranscribers)**
+*   **[Workers: Translators](SubtitleConfigWorkersTranslators)**
+*   **[Workers: Outputs](SubtitleConfigWorkersOutputs)**
+*   **[Advanced Usage](SubtitleGuideAdvancedUsage)**
