@@ -73,7 +73,7 @@ The tool requires API keys to communicate with AI services for advanced processi
 
 Now that you're set up, you are ready to start creating subtitles. The recommended process depends on your quality goals.
 
-*   **[[High-Quality Subtitle Workflow]]**
+*   **[[High‐Quality-Subtitle-Workflow]]**
     *   This is the recommended, multi-stage process for achieving the best possible results. It involves iterative steps of automated processing and manual refinement.
 
 ---
