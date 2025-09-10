@@ -2,7 +2,7 @@
 
 This guide outlines the recommended multi-stage process for using the FunscriptToolbox subtitle engine to transform a raw video file into a polished, professional-grade subtitle file.
 
-> **A Note on Multi-Part Videos:** For the best possible quality, it is highly recommended that you first merge any split video files (e.g., `part-a`, `part-b`) into a single, complete video before starting this workflow. Processing a single file gives the AI full context of the entire scene, leading to more consistent and contextually-aware translations. For detailed instructions on how to do this, please see the **[[Handling-Multi‐Part-Videos]]** guide.
+> **A Note on Multi-Part Videos:** For the best possible quality, it is highly recommended that you first merge any split video files (e.g., `part-a`, `part-b`) into a single, complete video before starting this workflow. Processing a single file gives the AI full context of the entire scene, leading to more consistent and contextually-aware translations. For detailed instructions on how to do this, please see the **[Handling Multi‐Part Videos](SubtitleGuideHandlingMultiPartVideos)** guide.
 
 The core philosophy is to combine the strengths of automated tools (like local transcription) with the contextual understanding of AI models, while always providing opportunities for crucial manual review and correction. This is not a simple one-click solution, but a semi-automated pipeline that gives you control at critical stages to ensure the highest quality output.
 
@@ -83,7 +83,7 @@ This first stage creates a rough draft of the subtitles, focusing on getting all
 2.  Run the `FSTB-CreateSubtitles.bat` script.
 
 **⚙️ What the Tool Does:**
-1.  **Audio Extraction:** An audio track is extracted from your video file. (See [[Audio Extraction]] for details).
+1.  **Audio Extraction:** An audio track is extracted from your video file. (See [Audio Extractors](SubtitleConfigWorkersAudioExtractors) for details).
 2.  **Full Transcription:** The entire audio track is transcribed using a local Whisper model (`full-whisper`). This generates text with word-level timings.
 3.  **Basic Translation:** The transcribed text is translated using the Google Translate API (`full-whisper_google`) to provide context for the next step.
 4.  **Output:** The tool generates a file named `my-video.perfect-vad-potential.srt`.
@@ -167,7 +167,7 @@ With the master timing track from your `perfect-vad.srt` file established, the t
 ⚙️ **What the Tool Does:**
 The script will now perform a series of automated tasks that build upon your manual timing work:
 1.  **Imports Timings:** The tool reads your manually perfected `my-video.perfect-vad.srt` file to use as the ground truth for all subsequent actions.
-2.  **Performs Multiple Transcriptions:** Based on your timings, it runs several specialized transcription workers. Each provides a different "take" on the audio, giving the final AI more data to work with. (See [[Transcribers]] for more details).
+2.  **Performs Multiple Transcriptions:** Based on your timings, it runs several specialized transcription workers. Each provides a different "take" on the audio, giving the final AI more data to work with. (See [Transcribers](SubtitleConfigWorkersTranscribers) for more details).
     *   `singlevad`: Transcribes each subtitle's audio chunk individually using an AI model for high accuracy.
     *   `mergedvad`: Provides an alternative transcription by stitching audio chunks together with small silent gaps and transcribing them as a single file. This method can serve as a useful backup in cases where the `singlevad` AI struggles with a particular segment.
     *   `onscreentext`: If you used the `{GrabOnScreenText}` tag, the tool takes a screenshot at that time and sends it to an AI to perform Optical Character Recognition (OCR).
@@ -178,7 +178,7 @@ The script will now perform a series of automated tasks that build upon your man
 
 🧑‍💻 **Your Task:**
 
-1. After the script has finished its automated analysis, **if there are still subtitles with ambiguous speakers to be validated,** the interactive **[[Speaker Identification Tool]]** will launch.
+1. After the script has finished its automated analysis, **if there are still subtitles with ambiguous speakers to be validated,** the interactive **[Speaker Identification Tool](SubtitleGuideSpeakerIdentificationTool)** will launch.
 
 Your task is to use the tool to assign the correct speaker to each remaining line. Click the link for a full guide.
 
@@ -243,7 +243,7 @@ This step involves a sophisticated multi-part process:
 1.  **Persona-Based Translation:** The tool first generates several different English translations for the transcribed text using AI translators with distinct "personalities." The default configuration includes:
     *   `naturalist`: Aims for a translation that is faithful to the original text but uses natural, everyday English.
     *   `maverick`: A more creative persona that considers the overall scene context (including your corrections from Step 4) and is willing to deviate from a literal translation to deliver more impactful or character-appropriate dialogue.
-    *   *(You can define your own translator personas in the config file. See [[Translators]] for more info.)*
+    *   *(You can define your own translator personas in the config file. See [Translators](SubtitleConfigWorkersTranslators) for more info.)*
 
 2.  **Candidate Aggregation:** The `candidates-digest` worker collects all the different translations (`naturalist`, `maverick`, etc.) and all the original transcriptions for each timed segment.
 
