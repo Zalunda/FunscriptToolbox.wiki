@@ -1,4 +1,4 @@
-# Understanding the Configuration File
+# Configuration File Overview
 
 The `FSTB-CreateSubtitles` workflow is controlled by a central configuration file: `--FSTB-SubtitleGenerator.config`. This file acts as the "brain" of the entire process, defining every step from audio extraction to final subtitle output. It is a highly flexible and powerful JSON-based file with a few special features designed for readability and project-specific customization.
 
