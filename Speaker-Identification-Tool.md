@@ -1,5 +1,3 @@
-# Speaker Identification Tool
-
 The Speaker Designation Tool is an interactive utility within the FunscriptToolbox subtitle workflow. Its purpose is to allow for the quick and accurate assignment of speakers to subtitle lines in videos with multiple characters. This process, known as speaker identification, is vital for providing the AI with the context needed to generate high-quality translations with consistent character voices.
 
 ### Interface Overview
