@@ -119,3 +119,87 @@ The script will now perform a series of automated tasks that build upon your man
 Your task is to use the tool to assign the correct speaker to each remaining line. Click the link for a full guide.
 
 ---
+
+### Step 4 (Optional): Manual Metadata Review & Override
+
+After Step 3, the tool has generated a wealth of detailed information from its various analysis workers (`singlevad`, `visual-analyst`, etc.). While often accurate, AIs can sometimes make mistakes (e.g., misinterpreting a character's expression or an action). This optional step gives you a chance to review and manually correct any AI-generated metadata before it's used in the final translation.
+
+This is an advanced step. For most projects, you can skip this and proceed directly to Step 5.
+
+⚙️ **What the Tool Does:**
+*   During Step 3, the tool generates a file called `my-video.wip-metadatas.srt`. This file contains a comprehensive dump of all the information gathered for each timed segment, including every piece of metadata from every worker.
+
+🧑‍💻 **Your Task:**
+Instead of copy-pasting corrections, you will replace your master timing file with this detailed metadata file, edit it in place, and let the tool use your corrected version as the new source of truth.
+
+1.  **Prepare the Files:** In your file explorer, perform these two renames:
+    *   First, rename `my-video.perfect-vad.srt` to **`my-video.perfect-vad.srt.backup`**. This preserves your original, just in case.
+    *   Next, rename `my-video.wip-metadatas.srt` to **`my-video.perfect-vad.srt`**. You are promoting the metadata file to be the new master file.
+
+2.  **Review and Edit:** Open the newly renamed `my-video.perfect-vad.srt` in Subtitle Edit. Each subtitle will now be filled with all the metadata collected for that time segment. Your goal is to find any values you want to correct and edit them directly in the subtitle's text field.
+
+    **Important:** Do not change the subtitle timings (start time or end time). The entire workflow relies on these exact `StartTime` values to link data across different workers. Modifying them will break these connections and cause errors in the next step.
+
+3.  **Save Your Changes:** Once you're done, simply save the file.
+
+<details>
+<summary>Example: Correcting a Visual Analysis Error</summary>
+<br>
+After renaming the files, you open the new <code>my-video.perfect-vad.srt</code>. A subtitle at <code>00:10:25.000</code> might look like this in Subtitle Edit:
+<pre>
+[singlevad] {VoiceText:What are you looking at?}
+[validated-speakers] {Speaker:Hana}
+[visual-analyst] {ParticipantsPoses:<b>Hana is smiling while looking at the camera.</b>}
+[visual-analyst] {TranslationAnalysis:Her smiling expression suggests her question is playful and teasing.}
+</pre>
+You watch the video and notice she is actually frowning. You can edit the text directly in the subtitle editor to correct not only the pose but also the now-incorrect analysis:
+<pre>
+[singlevad] {VoiceText:What are you looking at?}
+[validated-speakers] {Speaker:Hana}
+[visual-analyst] {ParticipantsPoses:<b>Hana is frowning while looking away from the camera.</b>}
+[visual-analyst] {TranslationAnalysis:<b>Her frowning expression suggests her question is confrontational, not playful.</b>}
+</pre>
+When you save the file, your manual corrections are locked in. The tool will now use your more accurate descriptions in the final translation step, leading to a much better result.
+</details>
+
+When you run the tool again, it will read this heavily-annotated `perfect-vad.srt` file as its new "ground truth." Because the original timing information is preserved, the workflow continues seamlessly, but now using your manual corrections to override the initial AI-generated data.
+
+---
+
+### Step 5: AI Translation & Arbitration
+
+This is the final automated stage, where the tool uses multiple AI "personas" to generate translation options and then an "Arbitrer" to select, refine, and format the best possible result.
+
+🧑‍💻 **Your Task:**
+*   Run the `FSTB-CreateSubtitles.bat` script again.
+
+⚙️ **What the Tool Does:**
+This step involves a sophisticated multi-part process:
+
+1.  **Persona-Based Translation:** The tool first generates several different English translations for the transcribed text using AI translators with distinct "personalities." The default configuration includes:
+    *   `naturalist`: Aims for a translation that is faithful to the original text but uses natural, everyday English.
+    *   `maverick`: A more creative persona that considers the overall scene context (including your corrections from Step 4) and is willing to deviate from a literal translation to deliver more impactful or character-appropriate dialogue.
+    *   *(You can define your own translator personas in the config file. See [[Translators]] for more info.)*
+
+2.  **Candidate Aggregation:** The `candidates-digest` worker collects all the different translations (`naturalist`, `maverick`, etc.) and all the original transcriptions for each timed segment.
+
+3.  **AI Arbitration:** The `arbitrer` worker receives all this information. It acts as a final editor with a strict set of rules to:
+    *   **Select the Best Translation:** It chooses the best option from the candidates provided, following a user-defined order of preference.
+    *   **Enforce Subtitle Constraints:** It ensures the final text adheres to technical limits (e.g., maximum two lines, character limits per line).
+    *   **Add Line Breaks:** It strategically inserts line breaks (`\n`) for readability.
+    *   **Merge & Delete:** It intelligently merges consecutive lines that form a single sentence and deletes subtitles that are redundant or unnecessary (e.g., simple moans). AutoMergeOn/AutoDeleteOn property needs to be specified for those changes to be automated.
+
+4.  **Output:** The tool generates the file `my-video.final-arbitrer-choice.srt`. This file represents the AI's best effort at a polished, technically correct final subtitle.
+
+---
+
+### Step 6: The Final Polish (Manual)
+
+The AI has done its best, and the result is often very close to perfect. This final manual step is your chance to apply the finishing touches.
+
+**🧑‍💻 Your Task:**
+1.  Open `my-video.final-arbitrer-choice.srt` in your subtitle editor.
+2.  Read through the subtitles, making any final corrections for grammar, style, or flow.
+3.  Save the file as your final subtitle (e.g., `my-video.srt`).
+
+Congratulations! You have completed the high-quality subtitle workflow.
