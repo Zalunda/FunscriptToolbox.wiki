@@ -1,8 +1,10 @@
+# Configuration: Workers: Audio Extractors
+
 Audio Extractor workers are the foundational first step in the subtitle generation pipeline. Their primary role is to extract an audio stream from the source video and convert it into a standardized format (16kHz mono PCM) that all subsequent transcription and analysis workers rely on.
 
 They can also be "chained" together to create modified versions of an audio track, such as a "cleaned-up" version with noise reduction and volume normalization, which is particularly useful for improving the waveform display in subtitle editors.
 
-Every audio track produced by an extractor is given a unique `AudioExtractionId`. Other workers, such as [[Transcribers]], will use this ID to specify which audio track they should process.
+Every audio track produced by an extractor is given a unique `AudioExtractionId`. Other workers, such as [Transcribers](SubtitleConfigWorkersTranscribers), will use this ID to specify which audio track they should process.
 
 ### Configuration Structure
 
