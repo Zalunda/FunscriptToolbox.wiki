@@ -37,25 +37,19 @@ To ensure FunscriptToolbox can perform local transcriptions, you need to tell it
     **Example:**
     `"ApplicationFullPath": "C:\\Users\\YourName\\AppData\\Roaming\\Subtitle Edit\\Whisper\\Purfview-Whisper-Faster\\faster-whisper-xxl.exe",`
 
-### Step 3: Configure AI API Keys
+### Step 3: Add Your API Keys in the Private Config File
 
-The tool requires API keys to communicate with AI services for advanced processing.
-
-1.  **Generate the Private Config File:**
-    *   Run the `--FSTB-CreateSubtitles.bat` script once (even if there is nothing in the folder). The process will likely stop and show you some "To-Do" tasks. This is expected.
-    *   This initial run will create a new file named `--FSTB-SubtitleGeneratorConfig.private.config` in the same folder.
-2.  **Add Your API Keys:**
-    *   You will need keys from the following services. The default configuration relies on them, and both offer free tiers that are sufficient for getting started.
-        *   **Gemini (Google AI):** [Get your key here](https://aistudio.google.com/app/apikey)
-        *   **Poe.com:** [Get your key here](https://poe.com/api_keys)
-    *   Open the `--FSTB-SubtitleGeneratorConfig.private.config` file in a text editor.
-    *   Paste your API keys into the corresponding `null` fields.
+1.  **Get Your API Keys:** The default configuration relies on keys from the following services. Both offer free tiers that are sufficient for getting started.
+    *   **Gemini (Google AI):** [Get your key here](https://aistudio.google.com/app/apikey)
+    *   **Poe.com:** [Get your key here](https://poe.com/api_keys)
+2.  **Edit the Private Config File:** Open the `--FSTB-SubtitleGeneratorConfig.private.config` file in a text editor. The installation script should have created this file for you.
+3.  **Paste Your Keys:** Paste your API keys into the corresponding empty `""` fields.
 
     **Before:**
     ```json
     {
-      "APIGeminiAI": null,
-      "APIKeyPoe": null
+      "APIGeminiAI": "",
+      "APIKeyPoe": ""
     }
     ```
     **After:**
@@ -65,7 +59,7 @@ The tool requires API keys to communicate with AI services for advanced processi
       "APIKeyPoe": "your-poe-key-goes-here-12345"
     }
     ```
-3.  **Save the file.** Your setup is now complete!
+4.  **Save the file.** Your setup is now complete!
 
 ---
 
