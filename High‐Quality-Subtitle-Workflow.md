@@ -90,3 +90,14 @@ With the project loaded in Subtitle Edit, you can now begin the refinement proce
         </details>
 
 3.  **Save Your Work.** Once you are satisfied with the timings and have added the necessary metadata, save the file as **`my-video.perfect-vad.srt`**. The tool will automatically detect this file on the next run and proceed to the next stage of the workflow.
+
+
+### Step 3 (Optional): Interactive Speaker Identification
+
+If your `perfect-vad.srt` file specifies multiple speakers, this optional interactive step is triggered to determine exactly who is speaking for each line. Accurately assigning speakers is crucial for the AI to maintain consistent and distinct character voices during the final translation phase.
+
+⚙️ **What the Tool Does First:**
+Before launching the interface, the tool intelligently minimizes your workload. It will automatically skip this step entirely if there's no ambiguity (e.g., only one speaker is ever listed). It also attempts to auto-resolve speakers where possible, leaving you to validate only the truly ambiguous lines.
+
+🧑‍💻 **Your Task:**
+When the process begins, you will use the **[[Speaker Identification Tool]]** to assign the correct speaker to each subtitle segment. Click the link for a complete guide on how to use the tool.
