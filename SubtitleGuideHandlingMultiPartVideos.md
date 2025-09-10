@@ -1,3 +1,5 @@
+# Handling Multi‐Part Videos
+
 Many video releases, particularly in JAV, are split into multiple files (e.g., `my-video-part-a.mp4`, `my-video-part-b.mp4`). While it's possible to process each part as a separate project, this creates a significant problem for AI-driven translation and analysis: **loss of context**.
 
 AI models achieve the best results when they can analyze the entire narrative arc, understand recurring themes, and track character development from beginning to end. When you process files individually, the AI treats the start of Part B as a brand new scene, with no memory of what happened in Part A.
@@ -25,7 +27,7 @@ This is a preparatory step that must be done outside of the subtitle tool. The m
 This will create a new file, `my-video-merged.mp4`, containing all parts stitched together.
 
 #### Step 2: Process the Merged Video
-Now, simply use the merged file (`my-video-merged.mp4`) as your source video and follow the standard **[[High-Quality Subtitle Workflow]]** from start to finish. All of your work—from creating the `.perfect-vad.srt` to the final AI arbitration—will be done on this single, complete file.
+Now, simply use the merged file (`my-video-merged.mp4`) as your source video and follow the standard **[High-Quality Subtitle Workflow](SubtitleWorkflowHighQuality)** from start to finish. All of your work—from creating the `.perfect-vad.srt` to the final AI arbitration—will be done on this single, complete file.
 
 #### Step 3: Split the Final Subtitle File
 Once you have your final, polished subtitle file (e.g., `my-video-merged.srt`), FunscriptToolbox can automatically split it back into parts that synchronize with the original video files.
