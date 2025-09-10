@@ -2,7 +2,7 @@
 * [SubtitlesVerbs / Subtitle Creation Engine](Subtitle-Creation-Engine)
   * **Guides & Workflows**
     *   [High-Quality Subtitle Workflow](High‐Quality-Subtitle-Workflow)
-    *   [Handling Multi-Part Videos](Handling-Multi-Part-Videos)
+    *   [Handling Multi-Part Videos](Handling-Multi‐Part-Videos)
     *   [Speaker Identification Tool](Speaker-Identification-Tool)
 *   **Configuration Reference**
     *   [Understanding the Configuration File](Understanding-the-Configuration-File)
