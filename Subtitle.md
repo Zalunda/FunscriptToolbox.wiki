@@ -65,26 +65,23 @@ To ensure FunscriptToolbox can perform local transcriptions, you need to tell it
 
 ---
 
-## Workflows
+## Understanding the Fundamentals (Core Concepts)
 
-Now that you're set up, you are ready to start creating subtitles. The recommended process depends on your quality goals.
+Before you dive into the step-by-step workflow, it's highly recommended to familiarize yourself with the foundational ideas that the entire subtitle engine is built upon. Understanding these key terms will make the rest of the documentation and the configuration files much more intuitive.
 
+*   **[Core Concepts](SubtitleCoreConcepts)**
+    *   *Learn about Timed Items, the critical role of Metadata, the `.wipsubtitles` save file, and more.*
+
+## Next Steps
+
+Now that you're set up, you are ready to start creating subtitles.
+
+### Workflows
 *   **[High-Quality Subtitle Workflow](SubtitleWorkflowHighQuality)**
-    *   This is the recommended, multi-stage process for achieving the best possible results. It involves iterative steps of automated processing and manual refinement.
+    *   This is the recommended, multi-stage process for achieving the best possible results.
 
-
-
----
-
-## Configuration Deep Dive
-
-The default configuration is a great starting point, but you can customize every aspect of the pipeline to suit your needs. The links below will take you to detailed documentation for each major component of the configuration file.
-
-*   **[Understanding the Configuration File](SubtitleConfig)**
-*   **[Metadata Aggregation](SubtitleConfigInfraMetadataAggregation)**
-*   **[The AI Process (AIEngine & AIOptions)](SubtitleConfigInfraAIProcess)**
-*   **[Workers: Audio Extractors](SubtitleConfigWorkersAudioExtractors)**
-*   **[Workers: Transcribers](SubtitleConfigWorkersTranscribers)**
-*   **[Workers: Translators](SubtitleConfigWorkersTranslators)**
-*   **[Workers: Outputs](SubtitleConfigWorkersOutputs)**
-*   **[Advanced Usage](SubtitleGuideAdvancedUsage)**
+### Configuration & Advanced Topics
+The default configuration is a great starting point, but you can customize every aspect of the pipeline.
+*   **[Configuration File Overview](SubtitleConfig)**: Learn how to modify the config file and understand its structure.
+*   **[Advanced Usage](SubtitleGuideAdvancedUsage)**: Go beyond the basics with command-line options and project organization tips.
+```
