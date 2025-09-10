@@ -79,6 +79,7 @@ The `AIOptions` object is responsible for assembling the prompt. It acts as a qu
 
 #### Batching & Context Control
 *   `BatchSize` (_default: `100000`_): The maximum number of items to include in a single API request. Smaller batches are faster per request but less efficient overall. Larger batches are more efficient but risk hitting the AI's context window limits. Some AI models also have a "thinking" or reasoning budget per request; in these cases, sending smaller batches may allocate more "thinking time" per item, potentially improving quality.
+*   `BatchSizeBuffer` (_default: `0`_): Defines a flexible margin for the `BatchSize`. The tool will look for the largest time gap between items within this margin (from `BatchSize - BatchSizeBuffer` to `BatchSize`) and split the batch there. This is a powerful feature for workers like the `Arbitrer`, as it prevents potential merges from being missed because the two related subtitles were split across different API requests.
 *   `NbContextItems` (_default: `100000`_): The number of *already processed* items to include before the main batch. This gives the AI a "memory" of what just happened, which is crucial for maintaining conversational context.
 *   `NbItemsMinimumReceivedToContinue` (_default: `50`_): A safety mechanism. If an API call successfully completes but the AI returns fewer than this number of items in its response, the tool will stop. This prevents runaway API usage if the AI starts failing to follow instructions.
 
