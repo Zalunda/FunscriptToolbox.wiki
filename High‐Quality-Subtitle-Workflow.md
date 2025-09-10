@@ -93,12 +93,28 @@ With the project loaded in Subtitle Edit, you can now begin the refinement proce
 
 ---
 
-### Step 3 (Optional): Interactive Speaker Identification
+### Step 3: Deep Analysis & AI Processing
 
-If your `perfect-vad.srt` file specifies multiple speakers, this optional interactive step is triggered to determine exactly who is speaking for each line. Accurately assigning speakers is crucial for the AI to maintain consistent and distinct character voices during the final translation phase.
-
-⚙️ **What the Tool Does First:**
-Before launching the interface, the tool intelligently minimizes your workload. It will automatically skip this step entirely if there's no ambiguity (e.g., only one speaker is ever listed). It also attempts to auto-resolve speakers where possible, leaving you to validate only the truly ambiguous lines.
+With the master timing track from your `perfect-vad.srt` file established, the tool is now ready to perform a much more detailed and context-aware analysis.
 
 🧑‍💻 **Your Task:**
-When the process begins, you will use the **[[Speaker Identification Tool]]** to assign the correct speaker to each subtitle segment. Click the link for a complete guide on how to use the tool.
+1.  Simply run the `FSTB-CreateSubtitles.bat` script again.
+
+⚙️ **What the Tool Does:**
+The script will now perform a series of automated tasks that build upon your manual timing work:
+1.  **Imports Timings:** The tool reads your manually perfected `my-video.perfect-vad.srt` file to use as the ground truth for all subsequent actions.
+2.  **Performs Multiple Transcriptions:** Based on your timings, it runs several specialized transcription workers. Each provides a different "take" on the audio, giving the final AI more data to work with. (See [[Transcribers]] for more details).
+    *   `singlevad`: Transcribes each subtitle's audio chunk individually using an AI model for high accuracy.
+    *   `mergedvad`: Provides an alternative transcription by stitching audio chunks together with small silent gaps and transcribing them as a single file. This method can serve as a useful backup in cases where the `singlevad` AI struggles with a particular segment.
+    *   `onscreentext`: If you used the `{GrabOnScreenText}` tag, the tool takes a screenshot at that time and sends it to an AI to perform Optical Character Recognition (OCR).
+    *   `visual-analyst`: Takes a screenshot from the middle of each subtitle where someone is speaking to analyze the scene. It generates detailed metadata about character poses, appearance, environment, and, through the `TranslationAnalysis` field, provides direct guidance to the translator on tone and subtext based on the speaker's non-verbal cues. This visual context is invaluable for the final translation phase.
+4.  **`validated-speakers` Pre-validation:** Before prompting you for any input, the tool intelligently minimizes your workload. It will automatically skip the interactive step entirely if there's no ambiguity (e.g., only one speaker is ever listed). It also attempts to auto-resolve speakers where possible, leaving you to validate only the truly ambiguous lines.
+
+#### Post-Processing: Speaker Identification
+
+🧑‍💻 **Your Task:**
+After the script has finished its automated analysis, **if there are still subtitles with ambiguous speakers to be validated,** the interactive **[[Speaker Identification Tool]]** will launch.
+
+Your task is to use the tool to assign the correct speaker to each remaining line. Click the link for a full guide.
+
+---
