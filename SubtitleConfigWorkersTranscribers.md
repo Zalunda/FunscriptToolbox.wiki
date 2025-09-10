@@ -135,7 +135,7 @@ These advanced transcribers use a flexible `AIEngine` and `AIOptions` to communi
 
 ### TranscriberAggregator
 *   **Description:** This worker does not perform transcription. Instead, it **gathers and collates** the results from many other transcribers and translators into a single, combined metadata field.
-*   **Use Case:** Used by `candidates-digest` to bundle all translation candidates and context together before sending them to the final `arbitrer` [Translator](SubtitleConfigWorkersTranslators).
+*   **Use Case:** Used by `candidates-digest` to bundle all translation candidates and context together before sending them to the final `arbitrer` [Translators](SubtitleConfigWorkersTranslators).
 
 **Parameters:**
 *   `CandidatesSources` **(required)**: A comma-separated list of worker IDs whose output should be collected.
