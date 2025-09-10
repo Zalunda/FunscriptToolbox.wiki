@@ -1,10 +1,70 @@
-# High-Quality Subtitle Workflow
+This guide outlines the recommended multi-stage process for using the FunscriptToolbox subtitle engine to transform a raw video file into a polished, professional-grade subtitle file.
 
-Welcome to the subtitle generation engine for FunscriptToolbox! This tool is designed not as a simple one-click solution, but as a powerful, semi-automated pipeline that gives you control at critical stages to ensure the highest quality output.
+The core philosophy is to combine the strengths of automated tools (like local transcription) with the contextual understanding of AI models, while always providing opportunities for crucial manual review and correction. This is not a simple one-click solution, but a semi-automated pipeline that gives you control at critical stages to ensure the highest quality output.
 
-The core philosophy is to combine the strengths of automated tools (like local transcription with Whisper) with the advanced contextual understanding of large AI models, while always allowing for crucial manual review and correction. This guide will walk you through the recommended multi-stage workflow to take a video file and produce a polished, high-quality subtitle file.
+The process is iterative, involving a sequence of running the tool and performing manual refinement. Each run processes the output of the previous stage, getting progressively closer to the final product. While there are several stages, the manual steps are designed to be quick and focused, providing the essential human guidance that elevates the final subtitles from "good enough" to "excellent."
 
-While the process involves several steps, many are fully automated. The manual steps are designed to be quick and focused, providing the essential human guidance that elevates the final product from "good enough" to "excellent."
+The entire process is visualized in the text-based flowchart below, which can be used to generate a graphic. This guide will walk you through each stage in detail.
+
+### Detailed Workflow Chart
+
+```
+[START]
+  |
+  +-> Input: [Video File (e.g., my-video.mp4)]
+  |
+  +-> [ACTION: RUN TOOL 1]
+  |    |
+  |    +--⚙️ Audio Extraction -> [my-video.wav (Cleaned Audio)]
+  |    +--⚙️ Full Transcription & Translation
+  |
+  +-> Output: [my-video.perfect-vad-potential.srt]
+  |
+  +-> [MANUAL STEP 1: Create Master Timing Track]
+  |    |
+  |    +--🧑‍💻 Open .srt in Subtitle Edit
+  |    +--🧑‍💻 (Optional) Load cleaned .wav for clearer waveform
+  |    +--🧑‍💻 Refine Timings (Add, Adjust, Split, Merge, Delete)
+  |    +--🧑‍💻 Add Metadata Tags ({OngoingSpeakers}, {GrabOnScreenText}, etc.)
+  |
+  +-> Output: [my-video.perfect-vad.srt (The "Ground Truth" file)]
+  |
+  +-> [ACTION: RUN TOOL 2]
+  |    |
+  |    +--⚙️ Imports Timings from perfect-vad.srt
+  |    +--⚙️ Performs Multiple Transcriptions (singlevad, mergedvad, onscreentext)
+  |    +--⚙️ Performs Visual Analysis (visual-analyst)
+  |    +--⚙️ Speaker Pre-validation (Auto-resolves where possible)
+  |
+  +-> Output: [my-video.wip-metadatas.srt] & Internal Speaker Data
+  |
+  +-> [MANUAL STEP 2: Speaker Identification (if needed)]
+  |    |
+  |    +--🧑‍💻 Use the "Speaker Identification Tool" to assign speakers
+  |
+  +-> [OPTIONAL MANUAL STEP 3: Review & Correct AI Metadata]
+  |    |
+  |    +--🧑‍💻 Backup 'perfect-vad.srt'
+  |    +--🧑‍💻 Rename 'wip-metadatas.srt' to 'perfect-vad.srt'
+  |    +--🧑‍💻 Edit metadata values directly in Subtitle Edit (Do Not Change Timings)
+  |
+  +-> Input for next step: [The final, possibly user-corrected, perfect-vad.srt]
+  |
+  +-> [ACTION: RUN TOOL 3]
+  |    |
+  |    +--⚙️ Generates Persona-Based Translations (naturalist, maverick)
+  |    +--⚙️ Aggregates all transcriptions and translations
+  |    +--⚙️ AI Arbitration (Selects best text, merges, deletes, formats)
+  |
+  +-> Output: [my-video.final-arbitrer-choice.srt]
+  |
+  +-> [MANUAL STEP 4: The Final Polish]
+  |    |
+  |    +--🧑‍💻 Open final .srt in Subtitle Edit
+  |    +--🧑‍💻 Perform final review and make stylistic/grammatical corrections
+  |
+  +-> [FINISH] -> Output: [Final, Polished .srt file]
+```
 
 ## The Core Workflow: A Step-by-Step Guide
 
