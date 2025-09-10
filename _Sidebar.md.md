@@ -8,7 +8,7 @@
     *   [Understanding the Configuration File](Understanding-the-Configuration-File)
     *   [Core Concepts](Core-Concepts)
     *   [Audio Extractors](Configuration-Audio-Extractors)
-    *   [Transcribers](Configuration-Transcribers)
+    *   [Transcribers](Configuration:-Transcribers)
     *   [Translators](Configuration:-Translators)
     *   [Outputs](Configuration:-Outputs)
     *   [Metadata Aggregation](Configuration-Metadata-Aggregation)
