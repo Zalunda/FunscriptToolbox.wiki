@@ -76,6 +76,7 @@ Now that you're set up, you are ready to start creating subtitles. The recommend
 
 The default configuration is a great starting point, but you can customize every aspect of the pipeline to suit your needs. The links below will take you to detailed documentation for each major component of the configuration file.
 
+*   **[[Understanding the Configuration File]]**
 *   **[[Configuration: Audio Extractors]]**
 *   **[[Configuration: Transcribers]]**
 *   **[[Configuration: Translators]]**
