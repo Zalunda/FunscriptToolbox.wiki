@@ -1,4 +1,6 @@
-This guide is for users who are comfortable with the [[High-Quality Subtitle Workflow]] and want to take their usage to the next level. Here, we'll cover how to run the tool directly from the command line for more control, the purpose of the private configuration file, and tips for organizing your projects.
+# Advanced Usage
+
+This guide is for users who are comfortable with the [High-Quality Subtitle Workflow](SubtitleWorkflowHighQuality) and want to take their usage to the next level. Here, we'll cover how to run the tool directly from the command line for more control, the purpose of the private configuration file, and tips for organizing your projects.
 
 ### Using the Command Line
 
