@@ -1,3 +1,5 @@
+# Subtitle Creation Engine
+
 Welcome to the FunscriptToolbox subtitle engine! This tool provides a powerful, semi-automated pipeline for creating high-quality subtitles for video files. It combines local automated tools with the advanced contextual understanding of AI models, while providing crucial checkpoints for manual review and correction.
 
 This workflow is highly optimized for interacting with AI models via APIs, which allows for advanced features like AI-powered transcription, on-screen text recognition (OCR), and detailed visual analysis of scenes. While some steps can be adapted for manual chatbot use, you will get the most out of the tool by using API keys.
@@ -67,7 +69,7 @@ To ensure FunscriptToolbox can perform local transcriptions, you need to tell it
 
 Now that you're set up, you are ready to start creating subtitles. The recommended process depends on your quality goals.
 
-*   **[[High‐Quality-Subtitle-Workflow]]**
+*   **[SubtitleWorkflowHighQuality](High-Quality Subtitle Workflow)**
     *   This is the recommended, multi-stage process for achieving the best possible results. It involves iterative steps of automated processing and manual refinement.
 
 ---
@@ -76,10 +78,10 @@ Now that you're set up, you are ready to start creating subtitles. The recommend
 
 The default configuration is a great starting point, but you can customize every aspect of the pipeline to suit your needs. The links below will take you to detailed documentation for each major component of the configuration file.
 
-*   **[[Understanding the Configuration File]]**
-*   **[[Configuration: Audio Extractors]]**
-*   **[[Configuration: Transcribers]]**
-*   **[[Configuration: Translators]]**
-*   **[[Configuration: Outputs]]**
-*   **[[Configuration: Metadata Aggregation]]**
-*   **[[Configuration: The AI Process (AIEngine & AIOptions)]]**
+*   **[SubtitleConfig](Understanding the Configuration File)**
+*   **[SubtitleConfigInfraMetadataAggregation](Configuration: Metadata Aggregation]]**
+*   **[SubtitleConfigInfraAIProcess](Configuration: The AI Process (AIEngine & AIOptions))**
+*   **[SubtitleConfigWorkersAudioExtractors](Configuration: Audio Extractors)**
+*   **[SubtitleConfigWorkersTranscribers](Configuration: Transcribers)**
+*   **[SubtitleConfigWorkersTranslators](Configuration: Translators)**
+*   **[SubtitleConfigWorkersOutputs](Configuration: Outputs)**
