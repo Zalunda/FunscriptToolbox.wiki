@@ -113,7 +113,8 @@ The script will now perform a series of automated tasks that build upon your man
 #### Post-Processing: Speaker Identification
 
 🧑‍💻 **Your Task:**
-After the script has finished its automated analysis, **if there are still subtitles with ambiguous speakers to be validated,** the interactive **[[Speaker Identification Tool]]** will launch.
+
+1. After the script has finished its automated analysis, **if there are still subtitles with ambiguous speakers to be validated,** the interactive **[[Speaker Identification Tool]]** will launch.
 
 Your task is to use the tool to assign the correct speaker to each remaining line. Click the link for a full guide.
 
