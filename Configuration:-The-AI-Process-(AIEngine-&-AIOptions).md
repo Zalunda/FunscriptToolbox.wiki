@@ -85,3 +85,57 @@ The `AIOptions` object is responsible for assembling the prompt. It acts as a qu
 
 #### Prompt Formatting
 *   `TextBefore...` / `TextAfter...`: These properties (`TextBeforeTrainingData`, `TextAfterContextData`, `TextBeforeAnalysis`, etc.) are string wrappers that structure the final prompt. They add the headings and separators that divide the prompt into logical sections (e.g., "Context from preceding nodes:", "Begin Node Analysis:"), making it easier for the AI to understand its task.
+
+### The `AIPrompt` Object
+
+The `AIPrompt` object is a simple but important component used to define the text of a system or user prompt for an AI model. It is typically defined once in the `SharedObjects` section of your configuration and then referenced by one or more workers using `$ref`.
+
+You can define the content of a prompt in one of two ways:
+
+#### Using the `Text` Property (Recommended)
+This method uses a single string to define the entire prompt. It is the recommended approach because it allows you to leverage the "Hybrid-JSON" multi-line format, which makes writing and reading long, complex prompts much easier.
+
+**Example:**
+```json
+{
+  "$id": "MySystemPrompt",
+  "$type": "AIPrompt",
+  "Text": "
+=_______________________________________
+
+# System Prompt
+
+This is the first line of my prompt.
+This is the second line.
+
+_______________________________________="
+}
+```
+
+#### Using the `Lines` Property
+As an alternative, you can define the prompt using a standard JSON array of strings. The tool will automatically join the lines together with newline characters to form the final prompt. This method is available for users who prefer to work within strict JSON standards and not use the multi-line text block feature.
+
+**Example:**
+```json
+{
+  "$id": "MySystemPrompt",
+  "$type": "AIPrompt",
+  "Lines": [
+    "",
+    "# System Prompt",
+    "",
+    "This is the first line of my prompt.",
+    "This is the second line."
+  ]
+}
+```
+> **Note:** If both `Text` and `Lines` are present in the same `AIPrompt` object, the **`Text`** property will always be used, and the `Lines` property will be ignored.
+
+#### Dynamic Placeholders
+The text within an `AIPrompt` object is not entirely static. The tool will automatically find and replace the following placeholders at runtime, allowing you to create more generic and reusable prompts:
+
+*   `[TranscriptionLanguage]`: Is replaced by the long name of the source language (e.g., "Japanese").
+*   `[TranslationLanguage]`: Is replaced by the long name of the target language (e.g., "English").
+
+**Example Usage in a Prompt:**
+`"Translate the following from [TranscriptionLanguage] to [TranslationLanguage]:"`
