@@ -91,6 +91,7 @@ With the project loaded in Subtitle Edit, you can now begin the refinement proce
 
 3.  **Save Your Work.** Once you are satisfied with the timings and have added the necessary metadata, save the file as **`my-video.perfect-vad.srt`**. The tool will automatically detect this file on the next run and proceed to the next stage of the workflow.
 
+---
 
 ### Step 3 (Optional): Interactive Speaker Identification
 
