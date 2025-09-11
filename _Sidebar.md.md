@@ -8,8 +8,7 @@
     *   [Speaker Identification Tool](SubtitleGuideSpeakerIdentificationTool)
     *   [Advanced Usage](SubtitleGuideAdvancedUsage)
 
-    **Configuration Reference**
-    *   [Configuration File Overview](SubtitleConfig)
+    [Configuration File Overview](SubtitleConfig)
     *   *Infrastructure*
         *   [Metadata Aggregation](SubtitleConfigInfraMetadataAggregation)
         *   [The AI Process](SubtitleConfigInfraAIProcess)
