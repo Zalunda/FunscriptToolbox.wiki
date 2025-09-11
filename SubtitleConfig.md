@@ -1,12 +1,12 @@
 # Configuration File Overview
 
-The `FSTB-CreateSubtitles` workflow is controlled by a central configuration file: `--FSTB-SubtitleGenerator.config`. This file acts as the "brain" of the entire process, defining every step from audio extraction to final subtitle output. It is a highly flexible and powerful JSON-based file with a few special features designed for readability and project-specific customization.
+The `FSTB-CreateSubtitles` workflow is controlled by a central configuration file: `--FSTB-SubtitleGenerator.config`. This file acts as the "brain" of the entire process, defining every step from audio extraction to final subtitle output. It is a highly flexible and powerful JSON-based file with a few special features designed for maintainability and project-specific customization.
 
 This guide covers the core concepts of the configuration file: its special format, how project-specific overrides work, and the high-level structure of the `SharedObjects` and `Workers` sections.
 
 ### The Hybrid-JSON Format
 
-The configuration file is primarily a standard JSON file, but with enhancements to improve readability and maintainability. Before the tool parses the configuration, it performs a pre-processing step with two key features:
+The configuration file is primarily a standard JSON file, but with enhancements to improve maintainability. Before the tool parses the configuration, it performs a pre-processing step with two key features:
 
 1.  **Comments:** You can add comments to your configuration file to explain different sections or temporarily disable lines. Any line starting with `//` will be stripped out and ignored by the parser.
 
