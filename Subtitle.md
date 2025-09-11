@@ -32,7 +32,7 @@ To ensure FunscriptToolbox can perform local transcriptions, you need to tell it
     *   If you used the **portable** version of Subtitle Edit: `[Path_To_Subtitle_Edit]\Whisper\Purfview-Whisper-Faster`
     *   If you used the **installer**: `%APPDATA%\Subtitle Edit\Whisper\Purfview-Whisper-Faster`
 4.  **Update the Config File:**
-    *   Open the `--FSTB-SubtitleGeneratorConfig.json` file located in the `FSTB-CreateSubtitles` folder.
+    *   Open the `--FSTB-SubtitleGenerator.config` file located in the `FSTB-CreateSubtitles` folder.
     *   Find the `ApplicationFullPath` property.
     *   Replace `[TOREPLACE-WITH-PathToPurfview]` with the full path to the `Purfview-Whisper-Faster` directory you located above. Remember to use double backslashes (`\\`) in the path.
 
@@ -44,7 +44,7 @@ To ensure FunscriptToolbox can perform local transcriptions, you need to tell it
 1.  **Get Your API Keys:** The default configuration relies on keys from the following services. Both offer free tiers that are sufficient for getting started.
     *   **Gemini (Google AI):** [Get your key here](https://aistudio.google.com/app/apikey)
     *   **Poe.com:** [Get your key here](https://poe.com/api_keys)
-2.  **Edit the Private Config File:** Open the `--FSTB-SubtitleGeneratorConfig.private.config` file in a text editor. The installation script should have created this file for you.
+2.  **Edit the Private Config File:** Open the `--FSTB-SubtitleGenerator.private.config` file in a text editor. The installation script should have created this file for you.
 3.  **Paste Your Keys:** Paste your API keys into the corresponding empty `""` fields.
 
     **Before:**
