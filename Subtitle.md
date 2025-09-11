@@ -50,14 +50,14 @@ To ensure FunscriptToolbox can perform local transcriptions, you need to tell it
     **Before:**
     ```json
     {
-      "APIGeminiAI": "",
+      "APIKeyGemini": "",
       "APIKeyPoe": ""
     }
     ```
     **After:**
     ```json
     {
-      "APIGeminiAI": "AIzaSy...your...gemini...key...",
+      "APIKeyGemini": "AIzaSy...your...gemini...key...",
       "APIKeyPoe": "your-poe-key-goes-here-12345"
     }
     ```
