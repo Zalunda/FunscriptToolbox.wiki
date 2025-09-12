@@ -114,11 +114,16 @@ These advanced transcribers use a flexible `AIEngine` and `AIOptions` to communi
 *   **Description:** A multimodal worker that sends a screenshot for each timed segment to a vision-capable AI model for analysis.
 *   **Use Case:** Used for `onscreentext` (OCR) and `visual-analyst` (scene analysis).
 
-> **Important Note on Image Processing:** Before sending an image to the AI, this worker automatically superimposes the segment's `StartTime` as text onto the top-left corner of the image. This serves as a visual watermark, acting as a crucial safeguard to help the AI correctly associate the image content with the right data node in its response. This is an important behavior to be aware of when writing custom system prompts, as the text will be part of the image the AI "sees".
+> **A Note on Image Timestamps:** To help the AI correctly associate an image with the right data node, it is a crucial best practice to superimpose the segment's `StartTime` onto the image itself. This acts as a visual watermark, helping to prevent the AI from mixing up data within a batch. This is now achieved by using the `drawtext` filter within the `FfmpegFilter` parameter, as explained below.
 
 **Parameters:**
-*   `FfmpegFilter` (_optional_): An FFmpeg filter to apply to the image before it's sent to the AI (e.g., to crop or adjust VR video).
-*   `KeepTemporaryFiles` (_default: `false`_): If `true`, saves the individual `.jpg` screenshots sent to the AI in the backup folder.
+*   `FfmpegFilter` (_optional_): An FFmpeg filter string to apply to the image before it's sent to the AI (e.g., to crop or adjust VR video). This is also where you should add the `drawtext` filter to stamp the start time onto the image.
+    *   The tool provides a special placeholder, **`[STARTTIME]`**, which you can use within this string. At runtime, the tool will replace `[STARTTIME]` with the segment's actual start time, properly escaped for FFmpeg.
+    *   **Example from the default configuration:**
+        ```json
+        "FfmpegFilter": "drawtext=text='[STARTTIME]':fontfile='<path to a local font>':fontsize=10:fontcolor=white:x=10:y=10:box=1:boxcolor=black:boxborderw=5"
+        ```
+*   `KeepTemporaryFiles` (_default: `false`_): If `true`, saves the individual `.jpg` screenshots (with filters applied) sent to the AI in the backup folder.
 
 `* * *`
 
