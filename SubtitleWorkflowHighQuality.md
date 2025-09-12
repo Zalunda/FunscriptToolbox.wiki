@@ -2,7 +2,7 @@
 
 This guide outlines the recommended multi-stage process for using the FunscriptToolbox subtitle engine to transform a raw video file into a polished, professional-grade subtitle file.
 
-> **A Note on Multi-Part Videos:** For the best possible quality, it is highly recommended that you first merge any split video files (e.g., `part-a`, `part-b`) into a single, complete video before starting this workflow. Processing a single file gives the AI full context of the entire scene, leading to more consistent and contextually-aware translations. For detailed instructions on how to do this, please see the **[Handling Multi‐Part Videos](SubtitleGuideHandlingMultiPartVideos)** guide.
+> **A Note on Multi-Part Videos:** If your video is split into multiple files (e.g., `part-a`, `part-b`), the best way to process them is by creating a simple **`.vseq`** file. This text file lists all the parts in order and allows the tool to treat them as a single, continuous video. This ensures the AI has full context of the entire scene, leading to better translations, and the tool will automatically handle splitting the final subtitles for you. For detailed instructions, please see the **[[Handling Multi-Part Videos|SubtitleGuideHandlingMultiPartVideos]]** guide.
 
 The core philosophy is to combine the strengths of automated tools (like local transcription) with the contextual understanding of AI models, while always providing opportunities for crucial manual review and correction. This is not a simple one-click solution, but a semi-automated pipeline that gives you control at critical stages to ensure the highest quality output.
 
@@ -96,6 +96,14 @@ This is the most critical manual step in the workflow. The file you create here,
 
 #### Getting Started in Subtitle Edit
 Your first action is to open the `my-video.perfect-vad-potential.srt` file in your subtitle editor (this guide assumes you are using Subtitle Edit). When you open the `.srt` file, Subtitle Edit will automatically detect and load the corresponding video file (e.g., `my-video.mp4`) and display its audio waveform.
+
+> **Working with `.vseq` Projects**
+>
+> If you started your project with a `.vseq` file, you will now have **multiple** `.perfect-vad-potential.srt` files—one for each video part. You will need to edit all of these files.
+>
+> It is essential to treat them as a **single, continuous timeline**. The tool understands the sequence, so context you provide in one file will carry over to the next.
+>
+> *   **Persistent Metadata:** Context tags like `{OngoingSpeakers}` or `{OngoingContext}` only need to be placed at the beginning of the relevant scene, even if that scene spans multiple files. For example, if you set `{OngoingSpeakers: Hana, Ena}` in the first subtitle of `part-a.srt`, that context will remain active for `part-b.srt` and `part-c.srt` until you explicitly change it.
 
 <details>
 <summary>Tip: What to do if the waveform is unclear or "mangled"</summary>
