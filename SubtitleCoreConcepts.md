@@ -34,6 +34,22 @@ In this system, **everything is metadata**. The tool doesn't just work with "tex
 
 This system is what allows for such powerful and flexible workflows. A worker can be configured to look for any piece of metadata on a Timed Item, use it, and then add its own metadata to the collection.
 
+### Special Metadata: The "Ongoing" Prefix
+
+While most metadata is tied directly to the specific Timed Item it's attached to, any metadata key that starts with the prefix **`Ongoing`** has a special, stateful behavior. This is designed to solve the problem of carrying context across large gaps in time or, more importantly, across different batches sent to an AI.
+
+**How it works:**
+
+The system actively tracks the most recent value of any metadata key starting with `Ongoing` (e.g., `OngoingSpeakers`, `OngoingContext`, `OngoingAppearance`).
+
+When the tool prepares a new batch of items to be sent to an AI, it automatically injects the last-known values of all `Ongoing*` metadata into the **very first item** of that batch. This applies to both the context section and the main analysis section of the request.
+
+**Why this is important:**
+
+Imagine a 10-minute scene where the speakers (`OngoingSpeakers: Hana, Ena`) are defined only once at the very beginning. If the AI processes this scene in multiple batches, without this feature, the second batch would have no idea who the speakers are.
+
+The "Ongoing" prefix solves this by ensuring that every new batch sent to the AI is "seeded" with the latest context, guaranteeing that the AI always has the most current information about the state of the scene (who is present, where they are, etc.), leading to much more consistent and accurate results.
+
 * * *
 
 ### 3. The `WorkInProgressSubtitles` File (`.wipsubtitles`)
