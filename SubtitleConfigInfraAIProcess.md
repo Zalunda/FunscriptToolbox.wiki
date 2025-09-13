@@ -40,7 +40,7 @@ When the tool detects a JSON syntax error in an AI's response, it will halt proc
 2.  The error message is written at the top of this file, followed by the raw (or partially corrected) text received from the AI. The file content will look similar to this:
 
     ```
-    EndTime not received and StartTime '00:06:02.176' cannot be matched to an existing item (closest time found:01:28:48.044). Error is segment starting at line 57, position 3.
+    EndTime not received and StartTime '00:06:02.176' cannot be matched to an existing item (closest time found:00:06:02.233). Error is segment starting at line 57, position 3.
     Error is segment starting at line 57, position 3.
 
     [
