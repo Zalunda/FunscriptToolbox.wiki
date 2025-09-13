@@ -172,6 +172,14 @@ With the master timing track from your `perfect-vad.srt` file established, the t
 🧑‍💻 **Your Task:**
 1.  Simply run the `FSTB-CreateSubtitles.bat` script again.
 
+    <details>
+    <summary><b>Troubleshooting: What if an AI worker fails?</b></summary>
+    <br>
+    During this step, several AI-powered workers run (<code>singlevad</code>, <code>visual-analyst</code>, etc.). Occasionally, an AI might return a response with a syntax error. If this happens, the tool will pause and create a <code>.txt</code> file in your project folder for you to correct.
+
+    For a complete guide on how to resolve these errors, please see the **[Troubleshooting section of The AI Process](SubtitleConfigInfraAIProcess)**.
+    </details>
+
 ⚙️ **What the Tool Does:**
 The script will now perform a series of automated tasks that build upon your manual timing work:
 1.  **Imports Timings:** The tool reads your manually perfected `my-video.perfect-vad.srt` file to use as the ground truth for all subsequent actions.
@@ -244,6 +252,14 @@ This is the final automated stage, where the tool uses multiple AI "personas" to
 
 🧑‍💻 **Your Task:**
 *   Run the `FSTB-CreateSubtitles.bat` script again.
+
+    <details>
+    <summary><b>Troubleshooting: What if an AI translator or the arbitrer fails?</b></summary>
+    <br>
+    Like in previous stages, the AI workers in this step (<code>naturalist</code>, <code>maverick</code>, <code>arbitrer</code>) can sometimes produce a response with a syntax error. If this occurs, the tool will create a <code>.txt</code> file for you to fix.
+
+    The process is the same as before. For a full explanation, please refer to the **[Troubleshooting section of The AI Process](SubtitleConfigInfraAIProcess)**.
+    </details>
 
 ⚙️ **What the Tool Does:**
 This step involves a sophisticated multi-part process:
