@@ -30,6 +30,39 @@ The `AIEngine` object specifies the endpoint and protocol for communicating with
 *   `TimeOut` (_default: 5 minutes_): The maximum time to wait for a response from the API.
 *   `PauseBeforeSendingRequest` / `PauseBeforeSavingResponse` (_default: `false`_): Debugging flags. If `true`, the tool will pause and wait for you to press a key, allowing you to review the generated prompt or the received response.
 
+### Troubleshooting: Handling AI Response Errors
+
+Occasionally, an AI model may return a response that is not perfectly formatted JSON, containing syntax errors like a missing comma or an unclosed bracket. The tool is designed to handle this gracefully by allowing for manual correction.
+
+When the tool detects a JSON syntax error in an AI's response, it will halt processing for that worker and perform the following actions:
+
+1.  A `.txt` file is generated in your project directory. The filename will correspond to the AI worker that failed (e.g., `my-video.TODO-singlevad_0004.txt`).
+2.  The error message is written at the top of this file, followed by the raw (or partially corrected) text received from the AI. The file content will look similar to this:
+
+    ```
+    EndTime not received and StartTime '00:06:02.176' cannot be matched to an existing item (closest time found:01:28:48.044). Error is segment starting at line 57, position 3.
+    Error is segment starting at line 57, position 3.
+
+    [
+      {
+        "StartTime": "00:04:42.974",
+        "VoiceText": "恥ずかしいことじゃないから。",
+        "ParticipantsPoses": "Man (POV): seated facing forward. Nurse: kneeling very close in front of him, torso leaning slightly toward his lap, both hands resting near the lower edge of the frame.",
+        "TranslationAnalysis": "Her close, steady kneel and gentle forward lean frame the reassurance as intimate clinical care rather than detached advice.",
+      },
+    ...
+    ```
+To fix this, follow these steps:
+
+1.  **Open the generated `.txt` file** in a text editor.
+2.  **Read the error message** at the top to understand the problem and note the line number where the error occurred.
+3.  **Delete all the error message lines** from the top of the file, leaving only the JSON content (starting with `[` or `{`).
+4.  **Go to the line number** mentioned in the error message and fix the JSON syntax. Common issues include missing/extra commas, unescaped quotation marks within the text, or incorrect bracket placement. Or a wrong StartTime used (because .perfect-vad timing has been altered). In that case, try to change the StartTime of the node to the closest one, as included in the error message.
+5.  **Save the file.**
+6.  **Rerun the tool.** The tool will detect the corrected file, parse its content, and continue the workflow without needing to call the API again for this batch.
+
+`* * *`
+
 ### AIEngineChatBot
 *   **Description:** This is a manual fallback engine for interacting with AIs that do not have an API (e.g., a standard ChatGPT session).
 *   **Use Case:** Allows you to leverage any AI model, even if it's not API-accessible, by turning the process into a manual copy-paste workflow.
