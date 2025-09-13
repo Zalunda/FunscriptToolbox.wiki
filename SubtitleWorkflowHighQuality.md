@@ -161,6 +161,8 @@ With the project loaded in Subtitle Edit, you can now begin the refinement proce
               *   **Subtitle #310 (Time 00:10:01.000):** `We're back!{OngoingSpeakers: Hana, Ena, Yui}` *(This is the first line after the group changes again)*
         </details>
 
+   > **Important:** Notice that several key tags start with the prefix `Ongoing`. This is not just a naming convention; it triggers a special behavior in the tool that allows context to be carried forward automatically across the entire video, even between different processing batches sent to the AI. For a detailed explanation, please read the **[[Special Metadata section of the Core Concepts guide|SubtitleCoreConcepts]]**.
+
 3.  **Save Your Work.** Once you are satisfied with the timings and have added the necessary metadata, save the file as **`my-video.perfect-vad.srt`**. The tool will automatically detect this file on the next run and proceed to the next stage of the workflow.
 
 ---
