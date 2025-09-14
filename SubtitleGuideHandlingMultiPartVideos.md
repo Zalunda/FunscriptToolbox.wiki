@@ -27,7 +27,7 @@ A `.vseq` file is a plain text file that lists the filenames of all the video pa
 <br>
 If you have many parts, you can create this file instantly using a single command. Open a command prompt (`cmd.exe`) in the folder containing your video files and run:
 <pre>
-dir /b EBVR-004-*.mp4 > EBVR-004.vseq
+dir /B /ON EBVR-004-*.mp4 > EBVR-004.vseq
 </pre>
 This command finds all files matching the pattern `EBVR-004-*.mp4`, lists them alphabetically (which is usually the correct order), and saves that list directly into your `.vseq` file.
 </details>
