@@ -48,50 +48,82 @@ _______________________________________="
 </code></pre>
 </details>
 
-### Configuration Merging: Base and Override Files
+### Hierarchical Configuration Overrides
 
-To allow for project-specific tweaks without modifying the main configuration, the tool uses a two-file system:
+The subtitle engine features a powerful hierarchical configuration system that allows for project-specific and folder-specific settings. It is designed to make managing different settings for various projects (e.g., different languages, different AI models) seamless and organized.
 
-1.  **Base Configuration:** ` --FSTB-SubtitleGenerator.config`
-    *   This is your main configuration file containing the complete workflow definition.
-2.  **Override Configuration:** `my-video.wipconfig`
-    *   For each video project (e.g., `my-video.mp4`), you can create an optional `.wipconfig` file with the same base name.
-    *   This file is used to **override** or **add** settings for that specific project only.
+The core principle is that the tool starts with a base configuration and then progressively overrides it by scanning the directory path from the configuration's location down to the folder containing your video file.
 
-When the tool runs for `my-video.mp4`, it first loads the base config and then merges the contents of `my-video.wipconfig` on top of it. The merge logic is as follows:
-*   **Simple Properties:** For top-level properties like `SourceLanguage`, the value in the `.wipconfig` file completely replaces the value from the base config.
-*   **The `Workers` Array:** This is handled intelligently. Instead of replacing the entire array, the tool finds workers in the base config that match workers in your override file (based on `$type` and key IDs like `TranscriptionId` or `TranslationId`). It then merges the properties, allowing you to change a single parameter (like `Enabled: false`) without redefining the entire worker. You can also add new workers using the special `$insertAt` property.
+#### The Key Override Files
+
+In any directory, you can place one of two specially named files:
+
+1.  **The "Root" Config File:** (`--FSTB-SubtitleGenerator.config`)
+    *   **Function:** When the tool encounters a file with this name in a subdirectory, it **completely discards** the configuration it had and **starts fresh** with this one as the new base for this folder and all folders inside it.
+    *   **Use Case:** Ideal for a large project or a category of videos that requires a fundamentally different workflow (e.g., using different AI engines or prompts entirely).
+
+2.  **The "Override" Config File:** (`--FSTB-SubtitleGenerator.override.config`)
+    *   **Function:** This file is used to **tweak** the currently active configuration. Its settings are merged on top of the existing settings, changing only the parameters you specify.
+    *   **Use Case:** Perfect for making small adjustments for a specific folder, like disabling one worker, changing a language, or adjusting a batch size.
+
+#### The Rules of Precedence (From Lowest to Highest)
+
+The final configuration for any given video file is determined by applying settings in the following specific order. Each step overwrites any values set by the previous steps.
+
+1.  **Base Config:** The tool loads the main `--FSTB-SubtitleGenerator.config` file you provide in the command line.
+2.  **Path Traversal (Top to Bottom):** The tool scans each directory from the base config's folder down to the video's folder. In *each* directory, it applies the following:
+    a. **Folder Name Language Shortcut:** If the directory name contains a language code (e.g., `[ja]`, `[en]`), it sets the `SourceLanguage`.
+    b. **New Root Config:** If a `--FSTB-SubtitleGenerator.config` file is found, the current configuration is **replaced** entirely.
+    c. **Override Config:** If a `--FSTB-SubtitleGenerator.override.config` file is found, its settings are **merged** on top.
+3.  **File Name Language Shortcut:** Finally, if the video filename itself contains a language code (e.g., `my-video [ja].mp4`), that `SourceLanguage` will override any other language setting.
 
 <details>
-<summary><b>Example: Using <code>.wipconfig</code> to disable a worker</b></summary>
+<summary><b>Example: A Practical Folder Structure</b></summary>
 <br>
-<b>If your base config has a <code>visual-analyst</code> worker:</b>
-<pre lang="json"><code>
-// In --FSTB-SubtitleGenerator.config
-"Workers": [
-    // ... other workers
-    {
-      "$type": "TranscriberImageAI",
-      "Enabled": true,
-      "TranscriptionId": "visual-analyst",
-      // ... many other properties
-    }
-]
-</code></pre>
-<b>And you want to disable it for just one project, your <code>my-video.wipconfig</code> would be:</b>
-<pre lang="json"><code>
-// In my-video.wipconfig
-{
-  "Workers": [
-    {
-      "$type": "TranscriberImageAI",
-      "TranscriptionId": "visual-analyst",
-      "Enabled": false
-    }
-  ]
-}
-</code></pre>
-You don't need to copy all the other properties. The tool will find the matching worker and just change `Enabled` to `false`.
+Imagine your files are organized like this:
+<pre>
+C:\Tools\FSTB-CreateSubtitles\
+├── --FSTB-SubtitleGenerator.config  (Base config, SourceLanguage: "ja")
+└── Videos\
+    ├── Noches de Pasión [es]\ (Folder shortcut sets SourceLanguage to spanish)
+    │   └── Noches de Pasión.mp4
+    ├── IPVR-233
+    │   └── IPVR-233-A.mp4
+    │   └── IPVR-233-B.mp4
+    ├── SIVR-136
+    │   ├── --FSTB-SubtitleGenerator.override.config (Disables the visual-analyst)
+    │   └── SIVR-136.mp4
+    └── Special Project\
+        ├── --FSTB-SubtitleGenerator.config (A completely new Root config)
+        └── videoD [fr].mp4               (Filename shortcut sets SourceLanguage to "fr")
+</pre>
+
+Here is how the configuration would be resolved for each video:
+
+*   **For `Noches de Pasión.mp4`:**
+    1.  **Load Base:** The tool starts by loading the main config from `C:\Tools\FSTB-CreateSubtitles\`. The active `SourceLanguage` is `"ja"`.
+    2.  **Scan Path:** It descends into the `Noches de Pasión [es]` folder.
+    3.  **Apply Folder Override:** It detects the `[es]` language shortcut in the folder name. This has higher precedence than the base config.
+    4.  **Result:** The final configuration is the base config, but with `SourceLanguage` overridden to `"es"`.
+
+*   **For `IPVR-233-A.mp4` and `B.mp4`:**
+    1.  **Load Base:** The tool starts with the main config. The active `SourceLanguage` is `"ja"`.
+    2.  **Scan Path:** It descends into the `IPVR-233` folder. It finds no language shortcuts or override/root config files inside.
+    3.  **Result:** No overrides are applied. The final configuration is simply the unmodified base config from the root folder. `SourceLanguage` remains `"ja"`.
+
+*   **For `SIVR-136.mp4`:**
+    1.  **Load Base:** The tool starts with the main config (`SourceLanguage: "ja"`).
+    2.  **Scan Path:** It descends into the `SIVR-136` folder.
+    3.  **Apply Override File:** It finds `--FSTB-SubtitleGenerator.override.config` and merges its contents. If this file contains a setting to disable the `visual-analyst` worker, that setting now overwrites the corresponding value from the base config.
+    4.  **Result:** The final configuration is the base config, but with the specific modifications from the override file applied (e.g., `visual-analyst` is now disabled). The `SourceLanguage` is still `"ja"`.
+
+*   **For `videoD [fr].mp4`:**
+    1.  **Load Base:** The tool starts with the main config from the root.
+    2.  **Scan Path:** It descends into the `Special Project` folder.
+    3.  **Apply New Root:** It finds a new `--FSTB-SubtitleGenerator.config` file. The tool **discards the original configuration completely** and loads this new file as its base for this directory and any subdirectories.
+    4.  **Apply Filename Override:** It then processes the filename `videoD [fr].mp4`. The `[fr]` language shortcut has the highest precedence of all.
+    5.  **Result:** The final configuration is the one defined in `Special Project`, but with its `SourceLanguage` now forcefully set to `"fr"`.
+
 </details>
 
 ### The `SharedObjects` Section
