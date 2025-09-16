@@ -33,8 +33,9 @@ In your configuration file, Audio Extractors are defined within the main `Worker
 
 The following parameters are available for all Audio Extractor types:
 
-*   `Enabled` (_default: `true`_): A boolean flag to enable or disable the worker. If disabled, the tool will skip this audio extraction process entirely.
 *   `AudioExtractionId` **(required)**: A unique string identifier for the audio track this worker produces. This ID is how other workers will reference and use this specific audio output.
+*   `Enabled` (_default: `false`_): A boolean flag to enable or disable the worker. If disabled, the tool will skip this audio extraction process entirely.
+*   `CanBeUpdated` (_default: `false`_): If set to `true`, this worker will re-run every time, even if its output already exists. This isn't really useful for audio extraction.
 
 ---
 
