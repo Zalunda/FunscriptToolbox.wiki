@@ -50,7 +50,7 @@ The following parameters are available for all Translator types:
 
 ### TranslatorAI
 *   **Description:** This is the advanced, highly configurable translator that uses an AI model to perform the translation. It can be provided with rich contextual information, allowing it to generate far more nuanced and accurate results than a simple machine translation service.
-*   **Use Case:** This is the engine behind the `naturalist`, `maverick`, and `arbitrer` personas in the [High-Quality Subtitle Workflow](SubtitleWorkflowHighQuality).
+*   **Use Case:** This is the engine behind the `naturalist`, `maverick`, and `arbitrer` personas in the [High-Quality Subtitle Creation Workflow](SubtitleCreationWorkflow).
 
 **Example (`maverick` persona):**
 ```json
