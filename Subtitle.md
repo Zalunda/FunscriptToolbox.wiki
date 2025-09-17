@@ -67,20 +67,16 @@ To ensure FunscriptToolbox can perform local transcriptions, you need to tell it
 
 ## Understanding the Workflow Philosophy
 
-Before you dive in, it's essential to understand the new folder-based system. The main configuration file (`--FSTB-SubtitleGenerator.config`) acts as a master template with most advanced features disabled by default. You control the process by placing your project in specific sub-folders, each containing an override file that enables and configures the workers needed for that particular workflow.
+Before you dive in, it's essential to understand the folder-based system. The main configuration file (`--FSTB-SubtitleGenerator.config`) acts as a master template with most advanced features disabled by default. You control the process by placing your project in specific sub-folders, each containing an override file that enables and configures the workers needed for that particular workflow.
 
 The recommended path is:
 1.  **Staging:** Every new project starts here for a fast, low-cost initial transcription and translation. This lets you quickly decide if a video is worth processing further.
-2.  **Promotion:** If you want to create a final, professional-grade subtitle, you then move the project folder from `Staging` to a more advanced workflow folder, like `HQWorkflow`.
+2.  **Promotion:** If you want to create a final, professional-grade subtitle, you then move the project folder from `Staging` to a more advanced workflow folder, like `ManualHQWorkflow`.
 3.  **Advanced Processing:** The tool automatically detects the new location, applies the new override settings, and continues the process using more powerful AI tools.
 
 ## Next Steps
 
-Now that you're set up, you are ready to start creating subtitles.
-
-### Workflows
-*   **[High-Quality Subtitle Workflow](SubtitleWorkflowHighQuality)**
-    *   This is the recommended, multi-stage process that guides you from initial staging to a final, polished subtitle file.
+Now that you're set up, you are ready to start creating subtitles using the **[Subtitle Creation Workflow](SubtitleCreationWorkflow)**.
 
 ### Configuration & Advanced Topics
 The default configuration is a great starting point, but you can customize every aspect of the pipeline.
