@@ -1,4 +1,4 @@
-# The Core Subtitle Workflow
+# Subtitle Creation Workflow
 
 This guide outlines the recommended process for creating professional-grade subtitles. The system is designed around a flexible, multi-stage pipeline that begins with a simple "Staging" process. After this initial step, you can choose one of two paths based on your quality and effort requirements:
 
