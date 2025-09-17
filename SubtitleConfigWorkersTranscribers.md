@@ -172,6 +172,23 @@ These advanced transcribers use a flexible `AIEngine` and `AIOptions` to communi
 *   `SourceId` **(required)**: The `TranscriptionId` of the worker whose items you want to clone.
 *   `Metadatas` (_optional_): A [Metadata Aggregation](SubtitleConfigInfraAIProcess) object. If provided, metadata from these sources will be merged into the cloned items. The `TimingsSource` for this aggregator should be the `SourceId`.
 
+`* * *`
+
+### TranscriberResetImportedMetadatas
+*   **Description:** This is a powerful "meta-worker" designed to create a manual review and override step within a complex workflow. It doesn't generate new data itself; instead, it manipulates the state of the pipeline. Its core function is to take the content of one generated file (like a detailed metadata dump), use it to overwrite the file of an existing `TranscriberImportMetadatas` worker (like your primary `manual-input` file), and then reset that worker, forcing the tool to re-process the newly updated file on the next run.
+*   **Use Case:** This is the mechanism that enables the **[Manual Metadata Review stage
+](SubtitleCreationWorkflow)** in the high-quality workflows. It acts as a controlled "pause point." After all the analysis workers (`visual-analyst`, `speakers`, etc.) have run and their output has been saved to a `.wip-metadatas.srt` file, this worker can be configured to:
+    1.  Copy the contents of `.wip-metadatas.srt`.
+    2.  Overwrite your `.manual-input.srt` file with this new, richer content.
+    3.  Add the `[USER-REVISION-NEEDED]` flag back into the file.
+    4.  Mark the `manual-input` transcriber as "not finished."
+    This halts the pipeline, giving you the opportunity to manually edit the detailed AI-generated metadata before proceeding to the final translation steps.
+
+**Parameters:**
+*   `SourceFileSuffix` **(required)**: The file suffix of the subtitle file you want to use as the *source* of the new content. This is typically the output from a `SubtitleOutputComplexSrt` worker, such as `.wip-metadatas.srt`.
+*   `TranscriptionIdToBeUpdated` **(required)**: The `TranscriptionId` of the `TranscriberImportMetadatas` worker that you want to **reset and overwrite**. This is your target. For example, `manual-input`.
+*   `AddToFirstSubtitle`: The text string that will be prepended to the first subtitle of the newly overwritten file. This is used to re-insert the safety lock (e.g., `[USER-REVISION-NEEDED]`) to ensure the tool pauses until you have completed your manual review.
+
 ---
 
 ## Supporting Objects
