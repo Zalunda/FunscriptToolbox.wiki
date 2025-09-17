@@ -43,7 +43,7 @@ These transcribers rely on user-created files or interaction rather than automat
 
 ### TranscriberImportMetadatas
 *   **Description:** A special and critical worker that imports timings and metadata from a manually created `.srt` file. It parses text formatted like `{Key:Value}` into structured metadata.
-*   **Use Case:** This is the core of the [High-Quality Subtitle Workflow](SubtitleWorkflowHighQuality), used to import the `.manual-input.srt` file, establishing it as the "ground truth" timing track for many other workers.
+*   **Use Case:** This is the core of the High-Quality workflow in [Subtitle Creation](SubtitleWorkflowHighQuality), used to import the `.manual-input.srt` file, establishing it as the "ground truth" timing track for many other workers.
 
 **Parameters:**
 *   `FileSuffix` **(required)**: The file suffix of the master timing file to load (e.g., `.manual-input.srt`).
