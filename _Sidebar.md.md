@@ -3,7 +3,7 @@
     *   [Core Concepts](SubtitleCoreConcepts)
 
     **Guides & Workflows**
-    *   [High-Quality Workflow](SubtitleWorkflowHighQuality)
+    *   [Subtitle Creation Workflow](SubtitleCreationWorkflow)
     *   [Handling Multi-Part Videos](SubtitleGuideHandlingMultiPartVideos)
     *   [Speaker Identification Tool](SubtitleGuideSpeakerIdentificationTool)
     *   [Advanced Usage](SubtitleGuideAdvancedUsage)
