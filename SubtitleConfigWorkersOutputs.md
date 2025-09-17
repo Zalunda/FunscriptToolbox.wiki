@@ -31,26 +31,28 @@ Like all other workers, Outputs are defined in the main `Workers` array. They ar
 
 ### Common Parameters
 
-*   `Enabled` (_default: `true`_): A boolean flag to enable or disable the worker.
+*   `OutputId` **(required)**: A unique identifier for this output worker.
+*   `Enabled` (_default: `false`_): A boolean flag to enable or disable the worker.
 *   `FileSuffix` **(required for most)**: The suffix that will be appended to the base video name to create the final output file (e.g., `.final.srt`).
+*   `CanBeUpdated` (_default: `false`_): If set to `true`, this worker will re-run every time, even if its output already exists.
 
 ---
 ## Output Types
 
 ### SubtitleOutputSimpleSrt
 *   **Description:** This is the most common output worker. It generates a clean, standard `.srt` file by taking the text from a **single specified worker**.
-*   **Use Case:** Creating the final, polished subtitle file from the `arbitrer`'s output, or generating the initial `.perfect-vad-potential.srt` file.
+*   **Use Case:** Creating the final, polished subtitle file from the `arbitrer`'s output, or generating the initial `.manual-input.srt` file.
 
 **Parameters:**
 *   `WorkerId` **(required)**: The full unique ID of the transcription or translation worker whose output you want to use for the subtitle text.
 *   `MetadataToUse` (_optional_): The specific metadata key to use for the subtitle text. If omitted, it defaults to the `MetadataAlwaysProduced` value of the source worker.
-*   `MinimumSubtitleDuration` / `ExpandSubtileDuration`: These parameters work together to improve the readability and timing of the final subtitles. The process is as follows:
+*   `MinimumSubtitleDuration` (_default: 1.5 seconds_) / `ExpandSubtileDuration` (_default: 0.5 seconds_): These parameters work together to improve the readability and timing of the final subtitles. The process is as follows:
     1.  First, the `EndTime` of every subtitle is extended by the `ExpandSubtileDuration` value.
     2.  After this initial expansion, if any subtitle's total duration is still shorter than the `MinimumSubtitleDuration`, its `EndTime` is further extended to meet that minimum.
     3.  This expansion will never cause a subtitle to overlap with the start time of the next one.
 
     > **Tip:** If you are reprocessing a `.srt` file that already has good, manually adjusted timings, you should set `ExpandSubtileDuration` to `"00:00:00"` to prevent the tool from expanding the timings a second time.
-*   `AddToFirstSubtitle` (_optional_): A string that will be appended to the text of the very first subtitle. Useful for adding user instructions to files like `.perfect-vad-potential.srt`.
+*   `AddToFirstSubtitle` (_optional_): A string that will be appended to the text of the very first subtitle. Useful for adding user instructions to files like `.manual-input.srt`.
 *   `SubtitlesToInject` (_optional_): An array of `SubtitleToInject` objects that allows you to add custom "hardcoded" subtitles at the beginning or end of the video.
 
 #### The `SubtitleToInject` Object
@@ -61,6 +63,7 @@ This object defines a custom subtitle to be added to the final file.
 "SubtitlesToInject": [
     {
       "Origin": "Start",
+      "InjectInAllFiles": true,
       "OffsetTime": "00:00:05",
       "Duration": "00:00:04",
       "Lines": [
@@ -72,6 +75,7 @@ This object defines a custom subtitle to be added to the final file.
 ```
 **Parameters:**
 *   `Origin` **(required)**: Can be `Start` or `End`. Determines whether the `OffsetTime` is calculated from the beginning or the end of the video.
+*   `InjectInAllFiles` (_default: `true`_): If you are processing a multi-part (`.vseq`) video, setting this to `true` will add the subtitle to every output file. If `false`, it will only be added to the overall timeline (i.e., the first or last file).
 *   `OffsetTime` **(required)**: The time offset from the `Origin` where the subtitle should begin.
 *   `Duration` **(required)**: How long the subtitle should remain on screen.
 *   `Lines` **(required)**: An array of strings, where each string is a new line in the subtitle.
@@ -83,10 +87,10 @@ This object defines a custom subtitle to be added to the final file.
 *   **Use Case:** Used to generate the `.wip-metadatas.srt` file for manual review and the `.learning.srt` file for comparing an AI's choices against your own edits.
 
 **Parameters:**
-*   `Metadatas` **(required)**: A [Metadata Aggregation](SubtitleConfigInfraMetadataAggregation) object that defines the timing source and the list of workers whose metadata should be displayed.
+*   `Metadatas` **(required)**: A [Metadata Aggregation](SubtitleConfigInfraAIProcess) object that defines the timing source and the list of workers whose metadata should be displayed.
 *   `TextSources` (_optional_): A comma-separated list of worker IDs. This specifies which text outputs to display, each clearly labeled (e.g., `[final-user-edited]`, `[candidates-digest_arbitrer]`).
 *   `SkipWhenTextSourcesAreIdentical` (_optional_): A comma-separated list of two or more worker IDs from your `TextSources`. If the text from **all** of the specified sources is identical for a given subtitle, that subtitle will be omitted from the output file. This allows you to create a `.learning.srt` file that only shows you the lines where your final edit differed from the AI's choice.
-*   `WaitForFinished` (_default: `false`_): If `false`, the output is generated with whatever data is currently available (useful for a "live" WIP view). If `true`, it will wait for all specified sources to complete.
+*   `WaitForFinished` (_default: `false`_): If `false`, the output is generated with whatever data is currently available (useful for a "live" WIP view). If `true`, it will wait for all specified sources to complete before generating the file.
 
 `* * *`
 
@@ -95,6 +99,7 @@ This object defines a custom subtitle to be added to the final file.
 *   **Use Case:** Tracking API costs and identifying performance bottlenecks.
 
 **Parameters:**
-*   `FileSuffix` (_optional_): If provided, the report is saved to a file. If `null`, it's only printed to the console.
-*   `OutputToConsole` (_default: `true`_): Controls whether the report is displayed in the console.
-*   `IsGlobalTranscriptionReport` / `IsGlobalTranslationReport`: If `true`, sums all costs for that category into a single global total. If `false` (default), it provides a separate breakdown for each worker.
+*   `FileSuffix` **(required)**: The suffix for the output report file (e.g., `.cost.txt`).
+*   `OutputToConsole` (_default: `true`_): Controls whether the report is displayed in the console at the end of the run.
+*   `IsGlobalTranscriptionReport` (_default: `false`_): If `true`, sums all transcription costs into a single global total. If `false` (default), it provides a separate breakdown for each transcription worker.
+*   `IsGlobalTranslationReport` (_default: `false`_): If `true`, sums all translation costs into a single global total. If `false` (default), it provides a separate breakdown for each translation worker.

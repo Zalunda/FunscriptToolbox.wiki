@@ -1,10 +1,10 @@
 # Subtitle Creation Engine
 
-Welcome to the FunscriptToolbox subtitle engine! This tool provides a powerful, semi-automated pipeline for creating high-quality subtitles for video files. It combines local automated tools with the advanced contextual understanding of AI models, while providing crucial checkpoints for manual review and correction.
+Welcome to the FunscriptToolbox subtitle engine! This tool provides a powerful, semi-automated pipeline for creating high-quality subtitles. It combines local automated tools with the advanced contextual understanding of AI models, while providing crucial checkpoints for manual review and correction.
 
-This workflow is highly optimized for interacting with AI models via APIs, which allows for advanced features like AI-powered transcription, on-screen text recognition (OCR), and detailed visual analysis of scenes. While some steps can be adapted for manual chatbot use, you will get the most out of the tool by using API keys.
+The engine is built on a highly flexible, folder-based configuration system. The workflow you use is determined simply by which sub-folder (e.g., `Staging`, `ManualHQWorkflow`, `AutomaticHQWorkflow`) you place your video project in. This allows you to easily switch between a quick-and-simple process and a more advanced, high-quality pipeline.
 
-This guide will walk you through the one-time setup process to get the tool running.
+This guide will walk you through the one-time setup and introduce the workflow concepts.
 
 ## Initial Setup
 
@@ -65,12 +65,14 @@ To ensure FunscriptToolbox can perform local transcriptions, you need to tell it
 
 ---
 
-## Understanding the Fundamentals (Core Concepts)
+## Understanding the Workflow Philosophy
 
-Before you dive into the step-by-step workflow, it's highly recommended to familiarize yourself with the foundational ideas that the entire subtitle engine is built upon. Understanding these key terms will make the rest of the documentation and the configuration files much more intuitive.
+Before you dive in, it's essential to understand the new folder-based system. The main configuration file (`--FSTB-SubtitleGenerator.config`) acts as a master template with most advanced features disabled by default. You control the process by placing your project in specific sub-folders, each containing an override file that enables and configures the workers needed for that particular workflow.
 
-*   **[Core Concepts](SubtitleCoreConcepts)**
-    *   *Learn about Timed Items, the critical role of Metadata, the `.wipsubtitles` save file, and more.*
+The recommended path is:
+1.  **Staging:** Every new project starts here for a fast, low-cost initial transcription and translation. This lets you quickly decide if a video is worth processing further.
+2.  **Promotion:** If you want to create a final, professional-grade subtitle, you then move the project folder from `Staging` to a more advanced workflow folder, like `HQWorkflow`.
+3.  **Advanced Processing:** The tool automatically detects the new location, applies the new override settings, and continues the process using more powerful AI tools.
 
 ## Next Steps
 
@@ -78,10 +80,11 @@ Now that you're set up, you are ready to start creating subtitles.
 
 ### Workflows
 *   **[High-Quality Subtitle Workflow](SubtitleWorkflowHighQuality)**
-    *   This is the recommended, multi-stage process for achieving the best possible results.
+    *   This is the recommended, multi-stage process that guides you from initial staging to a final, polished subtitle file.
 
 ### Configuration & Advanced Topics
 The default configuration is a great starting point, but you can customize every aspect of the pipeline.
-*   **[Configuration File Overview](SubtitleConfig)**: Learn how to modify the config file and understand its structure.
-*   **[Advanced Usage](SubtitleGuideAdvancedUsage)**: Go beyond the basics with command-line options and project organization tips.
+*   **[Configuration File Overview](SubtitleConfig)**: Learn how the new hierarchical override system works and how to customize the workflow.
+*   **[Core Concepts](SubtitleCoreConcepts)**: Understand the fundamental building blocks of the engine, like Timed Items and Metadata.
+*   **[Advanced Usage](SubtitleGuideAdvancedUsage)**: Go beyond the basics with command-line options.
 ```

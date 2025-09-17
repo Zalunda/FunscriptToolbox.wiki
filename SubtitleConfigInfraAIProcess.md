@@ -57,9 +57,10 @@ To fix this, follow these steps:
 1.  **Open the generated `.txt` file** in a text editor.
 2.  **Read the error message** at the top to understand the problem and note the line number where the error occurred.
 3.  **Delete all the error message lines** from the top of the file, leaving only the JSON content (starting with `[` or `{`).
-4.  **Go to the line number** mentioned in the error message and fix the JSON syntax. Common issues include missing/extra commas, unescaped quotation marks within the text, or incorrect bracket placement. Or a wrong StartTime used (because .perfect-vad timing has been altered). In that case, try to change the StartTime of the node to the closest one, as included in the error message.
+4.  **Go to the line number** mentioned in the error message and fix the JSON syntax. Common issues include missing/extra commas, unescaped quotation marks within the text, or incorrect bracket placement. Or a wrong StartTime used. In that case, try to change the StartTime of the node to the closest one, as included in the error message.
 5.  **Save the file.**
 6.  **Rerun the tool.** The tool will detect the corrected file, parse its content, and continue the workflow without needing to call the API again for this batch.
+7.  **In last resort** You can always delete the file and rerun and hope the AI doesn't make the same mistake again.
 
 `* * *`
 
@@ -125,12 +126,24 @@ The `AIOptions` object is responsible for assembling the prompt. It acts as a qu
 
 The `AIPrompt` object is a simple but important component used to define the text of a system or user prompt for an AI model. It is typically defined once in the `SharedObjects` section of your configuration and then referenced by one or more workers using `$ref`.
 
-You can define the content of a prompt in one of two ways:
+It offers a flexible way to construct the final prompt text using a combination of the following properties:
 
-#### Using the `Text` Property (Recommended)
-This method uses a single string to define the entire prompt. It is the recommended approach because it allows you to leverage the "Hybrid-JSON" multi-line format, which makes writing and reading long, complex prompts much easier.
+*   `Text`: The core content of the prompt. This property supports the "Hybrid-JSON" multi-line format, making it ideal for long prompts.
+*   `TextBefore` (optional): A string that is prepended to the `Text` property.
+*   `TextAfter` (optional): A string that is appended to the `Text` property.
+*   `Lines`: An alternative way to define the prompt as a JSON array of strings.
 
-**Example:**
+The tool constructs the final prompt using the following logic:
+
+1.  **Primary Method (using `Text`)**: If the `Text` property is present in your configuration, the tool will create the prompt by combining `TextBefore` + `Text` + `TextAfter`. This is the recommended approach as it is the most flexible and supports multi-line text blocks. This structure is especially powerful when using configuration overrides; instead of redefining an entire multi-line prompt just to add an instructions, your override file can specify *only* the `TextBefore` or `TextAfter` property. This makes minor adjustments to complex prompts clean and easy to manage.
+2.  **Fallback Method (using `Lines`)**: If the `Text` property is **not** provided, the tool will fall back to using the `Lines` property. It will join all the strings in the array with newline characters to form the final prompt.
+
+> **Note:** The presence of the `Text` property will always cause the `Lines` property to be ignored.
+
+#### Example: Using `Text`
+
+This example shows how you can build a prompt from multiple parts.
+
 ```json
 {
   "$id": "MySystemPrompt",
@@ -140,17 +153,16 @@ This method uses a single string to define the entire prompt. It is the recommen
 
 # System Prompt
 
-This is the first line of my prompt.
-This is the second line.
+This is the core instruction.
 
-_______________________________________="
+_______________________________________=",
 }
 ```
 
-#### Using the `Lines` Property
-As an alternative, you can define the prompt using a standard JSON array of strings. The tool will automatically join the lines together with newline characters to form the final prompt. This method is available for users who prefer to work within strict JSON standards and not use the multi-line text block feature.
+#### Example: Using the `Lines` property
 
-**Example:**
+This method is useful for users who prefer to work within strict JSON standards without using the multi-line text feature.
+
 ```json
 {
   "$id": "MySystemPrompt",
@@ -164,7 +176,6 @@ As an alternative, you can define the prompt using a standard JSON array of stri
   ]
 }
 ```
-> **Note:** If both `Text` and `Lines` are present in the same `AIPrompt` object, the **`Text`** property will always be used, and the `Lines` property will be ignored.
 
 #### Dynamic Placeholders
 The text within an `AIPrompt` object is not entirely static. The tool will automatically find and replace the following placeholders at runtime, allowing you to create more generic and reusable prompts:

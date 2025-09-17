@@ -6,15 +6,15 @@ This `TranscriptionId` is essential, as it allows other workers, like [Translato
 
 ### Configuration Structure
 
-In your configuration file, Transcribers are defined within the main `Workers` array. You can have as many as you need, and they will execute in the order they are listed.
+In your configuration file, Transcribers are defined within the main `Workers` array. You can have as many as you need, and they will execute in the order they are listed, if they are enabled.
 
 ```json
 {
     //...
     "Workers": [
         {
-            "$type": "TranscriberPerfectVAD",
-            "TranscriptionId": "perfect-vad",
+            "$type": "TranscriberImportMetadatas",
+            "TranscriptionId": "manual-input",
             // ... other parameters
         },
         {
@@ -31,8 +31,9 @@ In your configuration file, Transcribers are defined within the main `Workers` a
 
 The following parameters are available for nearly all Transcriber types:
 
-*   `Enabled` (_default: `true`_): A boolean flag to enable or disable the worker.
 *   `TranscriptionId` **(required)**: A unique string identifier for the transcription this worker produces. This ID is how its output is referenced.
+*   `Enabled` (_default: `false`_): A boolean flag to enable or disable the worker.
+*   `CanBeUpdated` (_default: `false`_): If set to `true`, this worker will re-run every time, even if its output already exists. This is useful for workers that import manual user input, like `TranscriberImportMetadatas`.
 *   `ExportMetadataSrt` (_default: `false`_): If `true`, the tool will generate a debug `.srt` file (e.g., `my-video.Worker.my-transcription-id.srt`) containing all the metadata produced by this worker. This is very useful for reviewing a worker's output.
 
 ---
@@ -40,18 +41,18 @@ The following parameters are available for nearly all Transcriber types:
 
 These transcribers rely on user-created files or interaction rather than automated transcription.
 
-### TranscriberPerfectVAD
-*   **Description:** A special and critical worker that imports the timings and metadata from your manually corrected `.perfect-vad.srt` file, establishing it as the "ground truth" timing track for many other workers.
-*   **Use Case:** This is the core of the [High-Quality Subtitle Workflow](SubtitleWorkflowHighQuality).
+### TranscriberImportMetadatas
+*   **Description:** A special and critical worker that imports timings and metadata from a manually created `.srt` file. It parses text formatted like `{Key:Value}` into structured metadata.
+*   **Use Case:** This is the core of the [High-Quality Subtitle Workflow](SubtitleWorkflowHighQuality), used to import the `.manual-input.srt` file, establishing it as the "ground truth" timing track for many other workers.
 
 **Parameters:**
-*   `FileSuffix` (_default: `.perfect-vad.srt`_): The file suffix of the master timing file to load.
-
+*   `FileSuffix` **(required)**: The file suffix of the master timing file to load (e.g., `.manual-input.srt`).
+*   `ProcessOnlyWhenStringIsRemoved` (_optional_): A safety feature. If this string is present anywhere in the `.srt` file, the worker will halt and prompt the user to perform a manual review. This prevents the pipeline from continuing with incomplete data.
 `* * *`
 
-### TranscriberImport
-*   **Description:** A general-purpose worker for importing the contents of any `.srt` file into the pipeline as a finished transcription.
-*   **Use Case:** Typically used near the end of the workflow to import the final, manually polished subtitle file (`.final.srt`) for generating training data.
+### TranscriberImportText
+*   **Description:** A general-purpose worker for importing the contents of any `.srt` file into the pipeline as a finished transcription, treating the text as a single metadata value.
+*   **Use Case:** Typically used near the end of the workflow to import the final, manually polished subtitle file (`.final.srt`) for generating training data or comparison reports.
 
 **Parameters:**
 *   `FileSuffix` **(required)**: The suffix of the `.srt` file to import.
@@ -67,7 +68,7 @@ These transcribers rely on user-created files or interaction rather than automat
 *   `Metadatas` **(required)**: A [Metadata Aggregation](SubtitleConfigInfraMetadataAggregation) object that defines the source for timings and other necessary metadata.
 *   `MetadataNeeded` **(required)**: A rule specifying which items need speaker validation (e.g., `VoiceText`).
 *   `MetadataProduced` **(required)**: The metadata key for the assigned speaker name (e.g., `Speaker`).
-*   `MetadataPotentialSpeakers` (_default: `OngoingSpeakers`_): The metadata key from which to read the list of possible speakers (defined in your `.perfect-vad.srt` file).
+*   `MetadataPotentialSpeakers` (_default: `OngoingSpeakers`_): The metadata key from which to read the list of possible speakers (defined in your `.manual-input.srt` file).
 *   `WarnIfNoPotentialSpeakersProvided` (_default: `true`_): If `true`, the tool will show an error if it can't find any speaker names in the `MetadataPotentialSpeakers` field, preventing you from starting the validation process with no one to choose from.
 *   `MetadataDetectedSpeaker` (_optional_): For potential future use with AI-based speaker diarization. This would specify the metadata key of an AI's best guess for the speaker.
 
@@ -78,7 +79,7 @@ These transcribers rely on a `TranscriberTool` component, typically `Transcriber
 
 ### TranscriberAudioFull
 *   **Description:** Processes the *entire* audio file in one go.
-*   **Use Case:** Ideal for the initial step of the workflow to generate the `.perfect-vad-potential.srt` file.
+*   **Use Case:** Ideal for the initial step of the workflow to generate the `.preliminary.srt` file.
 
 **Parameters:**
 *   `SourceAudioId` **(required)**: The ID of the audio track to transcribe.
@@ -88,7 +89,7 @@ These transcribers rely on a `TranscriberTool` component, typically `Transcriber
 `* * *`
 
 ### TranscriberAudioMergedVAD
-*   **Description:** Stitches active speech segments (based on a timing source like `perfect-vad`) into a single audio file and then transcribes it.
+*   **Description:** Stitches active speech segments (based on a timing source) into a single audio file and then transcribes it.
 *   **Use Case:** Provides an alternative transcription to `singlevad`, serving as a backup in cases where the primary AI transcriber struggles.
 
 **Parameters:**
@@ -102,11 +103,15 @@ These advanced transcribers use a flexible `AIEngine` and `AIOptions` to communi
 
 ### TranscriberAudioSingleVADAI
 *   **Description:** Transcribes each individual speech segment using an AI model.
-*   **Use Case:** The primary method for generating the highest-quality transcription (`singlevad`).
+*   **Use Case:** The primary method for generating the highest-quality transcription.
 
 **Parameters:**
+*   `SourceAudioId` **(required)**: The ID of the audio track to extract snippets from.
 *   `ExpandStart` / `ExpandEnd` (_default: `0` seconds_): Adds a small audio buffer to the beginning or end of each segment before sending it to the AI. This can help catch words that might be cut off by very tight VAD timings.
 *   `KeepTemporaryFiles` (_default: `false`_): A debugging feature. If `true`, saves the individual audio `.wav` chunks sent to the AI in the backup folder.
+*   `Engine` **(required)**: The `AIEngine` configuration for the AI API.
+*   `Metadatas` **(required)**: A [Metadata Aggregation](SubtitleConfigInfraAIProcess) object to get timings and contextual data.
+*   `Options` **(required)**: The `AIOptions` object to control prompt assembly and batching.
 
 `* * *`
 
@@ -114,16 +119,19 @@ These advanced transcribers use a flexible `AIEngine` and `AIOptions` to communi
 *   **Description:** A multimodal worker that sends a screenshot for each timed segment to a vision-capable AI model for analysis.
 *   **Use Case:** Used for `onscreentext` (OCR) and `visual-analyst` (scene analysis).
 
-> **A Note on Image Timestamps:** To help the AI correctly associate an image with the right data node, it is a crucial best practice to superimpose the segment's `StartTime` onto the image itself. This acts as a visual watermark, helping to prevent the AI from mixing up data within a batch. This is now achieved by using the `drawtext` filter within the `FfmpegFilter` parameter, as explained below.
+> **A Note on Image Timestamps:** To help the AI correctly associate an image with the right data node, it is a crucial best practice to superimpose the segment's `StartTime` onto the image itself. This acts as a visual watermark, helping to prevent the AI from mixing up data within a batch. This is achieved by using the `drawtext` filter within the `FfmpegFilter` parameter, as explained below.
 
 **Parameters:**
 *   `FfmpegFilter` (_optional_): An FFmpeg filter string to apply to the image before it's sent to the AI (e.g., to crop or adjust VR video). This is also where you should add the `drawtext` filter to stamp the start time onto the image.
     *   The tool provides a special placeholder, **`[STARTTIME]`**, which you can use within this string. At runtime, the tool will replace `[STARTTIME]` with the segment's actual start time, properly escaped for FFmpeg.
     *   **Example from the default configuration:**
         ```json
-        "FfmpegFilter": "drawtext=text='[STARTTIME]':fontfile='<path to a local font>':fontsize=10:fontcolor=white:x=10:y=10:box=1:boxcolor=black:boxborderw=5"
+        "FfmpegFilter": "drawtext=text='[STARTTIME]':fontfile='C\\:/Windows/Fonts/Arial.ttf':fontsize=10:fontcolor=white:x=10:y=10:box=1:boxcolor=black:boxborderw=5"
         ```
 *   `KeepTemporaryFiles` (_default: `false`_): If `true`, saves the individual `.jpg` screenshots (with filters applied) sent to the AI in the backup folder.
+*   `Engine` **(required)**: The `AIEngine` configuration for the AI API.
+*   `Metadatas` **(required)**: A [Metadata Aggregation](SubtitleConfigInfraAIProcess) object to get timings and contextual data.
+*   `Options` **(required)**: The `AIOptions` object to control prompt assembly and batching.
 
 `* * *`
 
@@ -132,22 +140,37 @@ These advanced transcribers use a flexible `AIEngine` and `AIOptions` to communi
 *   **Use Case:** An alternative to Whisper for the initial transcription.
 
 **Parameters:**
+*   `SourceAudioId` **(required)**: The ID of the audio track to transcribe.
+*   `MetadataProduced` **(required)**: The metadata key for the transcribed text.
 *   `MaxChunkDuration` (_default: 15 minutes_): The maximum duration of a single audio chunk to send to the AI. The tool will automatically split longer audio files into chunks of this size.
 *   `KeepTemporaryFiles` (_default: `false`_): If `true`, saves the audio `.wav` chunks sent to the AI in the backup folder.
+*   `Engine` **(required)**: The `AIEngine` configuration for the AI API.
+*   `SystemPrompt` / `UserPrompt` (_optional_): `AIPrompt` objects to define the AI's instructions.
 
 ---
 ## Meta Transcribers
 
 ### TranscriberAggregator
 *   **Description:** This worker does not perform transcription. Instead, it **gathers and collates** the results from many other transcribers and translators into a single, combined metadata field.
-*   **Use Case:** Used by `candidates-digest` to bundle all translation candidates and context together before sending them to the final `arbitrer` [Translators](SubtitleConfigWorkersTranslators).
+*   **Use Case:** Used by `candidates-digest` to bundle all translation candidates and context together before sending them to the final `arbitrer` [Translator](SubtitleConfigWorkersTranslators).
 
 **Parameters:**
+*   `Metadatas` **(required)**: A [Metadata Aggregation](SubtitleConfigInfraAIProcess) object defining the `TimingsSource`.
 *   `CandidatesSources` **(required)**: A comma-separated list of worker IDs whose output should be collected.
 *   `MetadataProduced` **(required)**: The metadata key for the final aggregated text.
 *   `WaitForFinished` (_default: `true`_): If `true`, this worker will not run until all workers listed in `CandidatesSources` have completed. If `false`, it will run with whatever data is currently available, which is useful for creating partial/WIP outputs.
-*   `IncludeExtraItems` (_default: `true`_): If `true`, includes items from sources that don't perfectly align with the `TimingsSource`. This is useful for catching all data but can sometimes result in out-of-order items in a WIP file.
+*   `IncludeExtraItems` (_default: `true`_): If `true`, includes items from sources that don't perfectly align with the `TimingsSource`. This is useful for catching all data.
 *   `PartSeparator` (_default: ` | `_): The string used to separate text when a single source item overlaps multiple timing segments.
+
+`* * *`
+
+### TranscriberClone
+*   **Description:** This worker creates a copy, or "alias," of an existing transcription. It can also be used to merge additional metadata into the cloned items.
+*   **Use Case:** Creating a new logical step in the workflow without re-processing. For example, creating a "timings" track that is a clone of "manual-input" but can be used as a stable timing source for multiple other workers.
+
+**Parameters:**
+*   `SourceId` **(required)**: The `TranscriptionId` of the worker whose items you want to clone.
+*   `Metadatas` (_optional_): A [Metadata Aggregation](SubtitleConfigInfraAIProcess) object. If provided, metadata from these sources will be merged into the cloned items. The `TimingsSource` for this aggregator should be the `SourceId`.
 
 ---
 
@@ -166,14 +189,18 @@ This object defines the engine used for local, non-AI audio transcription.
 **Parameters:**
 *   `ApplicationFullPath` **(required)**: The full file path to the `faster-whisper-xxl.exe` executable.
 *   `Model` **(required)**: The Whisper model to use (e.g., `Large-V2`).
-*   `ForceSplitOnComma` (_default: `false`_): If `true`, forces Whisper to create a new subtitle segment at every comma.
+*   `ForceSplitOnComma` (_default: `true`_): If `true`, forces Whisper to create a new subtitle segment at every comma.
 *   `AdditionalParameters` (_optional_): Any extra command-line arguments to pass to the executable.
+*   `IgnoreSubtitleShorterThen` (_default: 20 milliseconds_): Subtitles shorter than this duration will be discarded.
 
 `* * *`
 
 #### TranscriberToolAudioExternal
 *   **Description:** Allows integration of a manual transcription workflow. The tool generates `.wav` files and waits for you to provide corresponding `.srt` files.
 *   **Use Case:** Useful for using external tools (like CapCut) for transcription.
+
+**Parameters:**
+*   `OverrideFileSuffixe` (_default: `null`_): If you are only expecting a single audio file to be generated, you can use this to specify the exact name of the `.srt` file to look for (e.g., `.manual-transcription.srt`), otherwise it defaults to the `TODO-*.srt` pattern.
 
 **Manual Process:**
 1.  The tool creates one or more `.wav` files (e.g., `my-video.TODO-my-id-00001.wav`).

@@ -68,18 +68,18 @@ Occasionally, you might find that a specific worker (like an AI transcriber) pro
 
 ⚠️ <b>Warning:</b> This is an advanced technique. Always make a backup copy of your <code>.wipsubtitles</code> file before editing it manually. An error could corrupt your project's progress.
 
-The basic principle is to rename the ID of the old, bad result in the save file. When the tool runs again, it won't find the results for the worker it's looking for (e.g., "singlevad") and will be forced to re-run it.
+The basic principle is to rename the ID of the old, bad result in the save file. When the tool runs again, it won't find the results for the worker it's looking for (e.g., "full") and will be forced to re-run it.
 
-<b>To re-run a Transcriber (e.g., `singlevad`):</b>
+<b>To re-run a AudioExtractor, Transcriber or Translator (e.g., `full`):</b>
 1. Open the `.wipsubtitles` file in a text editor.
-2. Search for the `Transcription` object you want to redo.
+2. Search for the object you want to redo by using the id.
 3. Change its `Id` to something else. Appending `-bad` is a good convention.
 
 <pre lang="json"><code>
 // BEFORE
 {
   "$id": "65716",
-  "Id": "singlevad",
+  "Id": "full",
   "MetadataAlwaysProduced": "VoiceText",
   // ...
 }
@@ -87,33 +87,8 @@ The basic principle is to rename the ID of the old, bad result in the save file.
 // AFTER
 {
   "$id": "65716",
-  "Id": "singlevad-bad",
+  "Id": "full-bad",
   "MetadataAlwaysProduced": "VoiceText",
-  // ...
-}
-</code></pre>
-
-<b>To re-run a Translator (e.g., `singlevad_maverick`):</b>
-For a translator, you must change **two** fields: the full `Id` and the `TranslationId`.
-
-<pre lang="json"><code>
-// BEFORE
-{
-  "$id": "28567",
-  "Id": "singlevad_maverick",
-  "MetadataAlwaysProduced": "TranslatedText",
-  "TranscriptionId": "singlevad",
-  "TranslationId": "maverick",
-  // ...
-}
-
-// AFTER
-{
-  "$id": "28567",
-  "Id": "singlevad_maverick-bad",
-  "MetadataAlwaysProduced": "TranslatedText",
-  "TranscriptionId": "singlevad",
-  "TranslationId": "maverick-bad",
   // ...
 }
 </code></pre>
@@ -127,7 +102,7 @@ This method is powerful but should be used with care, as it is a direct manipula
 You will notice that for each project (e.g., `my-video`), a folder named `my-video_Backup` is created.
 
 *   **Definition:** The backup folder is a **safety net** to prevent accidental data loss.
-*   **How it works:** When the tool needs to overwrite a file—especially one that might contain your manual work (like `.perfect-vad.srt`) or the results of a lengthy process (like a `.txt` prompt file you filled in)—it does not permanently delete the old version. Instead, it **moves the old file into the backup folder**.
+*   **How it works:** When the tool needs to overwrite a file—especially one that might contain your manual work (like `.manual-edit.srt`) or the results of a lengthy process (like a `.txt` prompt file you filled in)—it does not permanently delete the old version. Instead, it **moves the old file into the backup folder**.
 *   **Purpose:**
     1.  **Recovery:** If you make a mistake, you can often recover the previous version of the file from this folder.
     2.  **Debugging:** It allows you to inspect the exact state of files from previous runs, which can be invaluable for troubleshooting a complex workflow. This includes temporary files like the `.wav` chunks and `.jpg` screenshots sent to AIs if you have `KeepTemporaryFiles` enabled.

@@ -11,12 +11,11 @@ The `MetadataAggregator` is not a top-level worker itself, but rather an object 
 ```json
 {
     "$type": "TranslatorAI",
-    "TranscriptionId": "singlevad",
-    "TranslationId": "maverick",
+    "TranslationId": "arbitrer-choices",
     // ... other translator properties
     "Metadatas": {
-        "TimingsSource": "perfect-vad",
-        "Sources": "onscreentext,validated-speakers,visual-analyst,perfect-vad",
+        "TimingsSource": "timings",
+        "Sources": "translated-texts_maverick,translated-texts_naturalist,voice-texts,on-screen-text,mergedvad,full",
         "MergeRules": null
     }
 }
@@ -24,7 +23,7 @@ The `MetadataAggregator` is not a top-level worker itself, but rather an object 
 
 ### Parameters
 
-*   `TimingsSource` **(required)**: This is the most important parameter. It defines the "master clock" or the "ground truth" for the timings. The aggregator will create one item for each timed segment found in this source. All other metadata from the `Sources` list will be aligned to these specific timing segments. In almost every case in the default workflow, this will be set to `"perfect-vad"`.
+*   `TimingsSource` **(required)**: This is the most important parameter. It defines the "master clock" or the "ground truth" for the timings. The aggregator will create one item for each timed segment found in this source. All other metadata from the `Sources` list will be aligned to these specific timing segments. In almost every case in the default workflow, this will be set to `"timings"`.
 
 *   `Sources` **(required)**: A comma-separated string listing the full unique IDs of all the workers whose metadata you want to collect. The aggregator will search through all these sources, find any items whose timings overlap with the current `TimingsSource` segment, and merge all their metadata together. This property also supports wildcards (`*`).
 
@@ -42,8 +41,8 @@ The `MetadataAggregator` is not a top-level worker itself, but rather an object 
 <b>1. Update the `Sources` to include the initial translation:</b>
 <pre lang="json"><code>
 "Metadatas": {
-    "TimingsSource": "perfect-vad",
-    "Sources": "singlevad,<b>singlevad_google</b>,visual-analyst",
+    "TimingsSource": "timings",
+    "Sources": "full,<b>full_google</b>,visual-analysis",
     // ...
 }
 </code></pre>
@@ -51,8 +50,8 @@ The `MetadataAggregator` is not a top-level worker itself, but rather an object 
 <b>2. Add a `MergeRule` to rename the key:</b>
 <pre lang="json"><code>
 "Metadatas": {
-    "TimingsSource": "perfect-vad",
-    "Sources": "singlevad,singlevad_google,visual-analyst",
+    "TimingsSource": "timings",
+    "Sources": "full,full_google,visual-analysis",
     "MergeRules": {
         "TranslatedText": "OriginalTranslatedText"
     }
@@ -69,29 +68,30 @@ Let's break down how the aggregator works for a single subtitle segment.
 Imagine a `TranslatorAI` worker is configured like this:
 ```json
 "Metadatas": {
-    "TimingsSource": "perfect-vad",
-    "Sources": "singlevad,validated-speakers,visual-analyst"
+    "TimingsSource": "timings",
+    "Sources": "on-screen-texts,voice-texts,speakers,visual-analysis,manual-input"
 }
 ```
 
 **2. The "Master" Timing:**
-The aggregator first looks at the `perfect-vad` transcription. It finds a timed segment, let's say from `00:01:00.000` to `00:01:02.500`. The metadata for this segment in `perfect-vad` might just be `{OngoingSpeakers: Hana}`.
+The aggregator first looks at the `timings` transcription. It finds a timed segment, let's say from `00:01:00.000` to `00:01:02.500`.
 
 **3. Gathering from `Sources`:**
 Now, the aggregator searches the other listed sources for any items that overlap with that `00:01:00.000` to `00:01:02.500` time window.
 
-*   It finds an item in the `singlevad` transcription with the metadata `{VoiceText: "Look at this!"}`.
-*   It finds an item in the `validated-speakers` transcription with the metadata `{Speaker: "Hana"}`.
-*   It finds an item in the `visual-analyst` transcription with the metadata `{ParticipantsPoses: "Hana is pointing at a painting on the wall."}`.
+*   It finds an item in the `on-screen-texts` transcription with the metadata `{VoiceText: "Look at this!"}`.
+*   It finds an item in the `speakers` transcription with the metadata `{Speaker: "Hana"}`.
+*   It finds an item in the `visual-analysis` transcription with the metadata `{ParticipantsPoses: "Hana is pointing at a painting on the wall."}`.
+*   It finds an item in the `manual-input` transcription with the metadata `{OngoingSpeakers: "Hana"}`.
 
 **4. The Final Aggregated Result:**
 The aggregator merges all of this information into a single, comprehensive block of metadata. When the `TranslatorAI` worker processes the segment at `00:01:00.000`, it receives all this context at once:
 ```json
 {
-  "OngoingSpeakers": "Hana",
   "VoiceText": "Look at this!",
   "Speaker": "Hana",
   "ParticipantsPoses": "Hana is pointing at a painting on the wall."
+  "OngoingSpeakers": "Hana",
 }
 ```
 
@@ -101,5 +101,5 @@ This rich, multi-layered context allows the AI to generate a much more accurate 
 
 The `Sources` property supports the `*` wildcard to easily select multiple workers. This is useful for gathering all translations for a specific transcription.
 
-*   `"Sources": "singlevad_*"` would collect metadata from workers with IDs like `singlevad_naturalist`, `singlevad_maverick`, etc.
+*   `"Sources": "*-texts"` would collect metadata from workers with IDs like `on-screen-texts`, `voice-texts`, etc.
 *   `"Sources": "*"` would collect metadata from every single worker that has run so far.
