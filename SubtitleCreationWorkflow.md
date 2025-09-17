@@ -78,9 +78,10 @@ This is also at this point where creating a .vseq file will give better result.
     *   **Split** long subtitles into smaller, more readable chunks.
     *   **Merge** subtitles that are part of the same sentence and are very close together.
     *   **Delete** any unnecessary subtitles that correspond to non-speech sounds (e.g., moans, heavy breathing, background noise).
-3. **Add** any missing On-Screen Text subtitles:
+3. ***[Only for AutomaticHQWorkflow]*** While doing the next steps, do not delete or alter the timings of existing subtitles because they will be part of the "official" timings and need to be identical to the `full-ai` timings.
+4. **Add** any missing On-Screen Text subtitles:
         The transcriber cannot "hear" text that appears on screen (like narration on a black screen). You must manually create a new subtitle that spans the duration the text is visible. Set the text of this new subtitle to `{GrabOnScreenText}`. The tool will use this tag to perform OCR in the next step.
-4. **Add Contextual Metadata.** Add the following special tags to the text of certain subtitles to guide the AI.
+5. **Add Contextual Metadata.** Add the following special tags to the text of certain subtitles to guide the AI.
     *   `{OngoingContext}`: On the first subtitle of a scene, provide a brief, general description of the setting. The `visual-analyst` will fill in the details later. However, if you plan to disable the `visual-analyst` worker to save API costs, you should provide a more detailed description here. Example: `{OngoingContext: The scene takes place in a bedroom. The girl is the tutor for POV-man...}`
     *   `{VisualTraining}`: If you are using the `visual-analyst` with multiple characters, this tag is essential for helping the AI distinguish between them. On at least one subtitle where the characters are clearly visible, add this tag with a brief description. For example: `{VisualTraining: Hana is on the left; Ena is on the right.}`
     *   `{OngoingSpeakers}`: **This tag is essential for identifying the active speakers and should always be used.** It tells the tool who the potential speakers are. You must add this tag to the first subtitle of a new scene and update it anytime the group of active speakers changes.
@@ -117,14 +118,14 @@ This is also at this point where creating a .vseq file will give better result.
 6.  Run the `FSTB-CreateSubtitles.bat` script again. 
 
 **⚙️ What the Tool Does (Second Run):**
-1. ***[Only for AutomaticHQWorkflow]*** Clone `full-ai` as `timings`.  (**bug to fix here**: timings will not contains the GrabOnScreenText)
+1. Clone `manual-edit` as `timings`.
+
 2. ***[Only for AutomaticHQWorkflow]*** Clone `full-ai` as `voice-texts`.
 
-3. ***[Only for ManualHQWorkflow]*** Clone `manual-edit` as `timings`. 
-4. ***[Only for ManualHQWorkflow]*** Do the `singlevad-ai` transcription using the `timings`.
-5. ***[Only for ManualHQWorkflow]*** Clone `singlevad-ai` as `voice-texts`.
+3. ***[Only for ManualHQWorkflow]*** Do the `singlevad-ai` transcription using the `timings`.
+4. ***[Only for ManualHQWorkflow]*** Clone `singlevad-ai` as `voice-texts`.
 
-6. We have now created the trinity of sources for the rest of the process: `timings`, `voice-texts`, and `manual-edit`.
+5. We have now created the trinity of sources for the rest of the process: `timings`, `voice-texts`, and `manual-edit`.
 
 <details>
 <summary><b>Under the Hood: How `Cloning` Makes This Possible</b></summary>
