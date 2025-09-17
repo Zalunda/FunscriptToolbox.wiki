@@ -55,7 +55,7 @@ ffmpeg -f concat -safe 0 -i mylist.txt -c copy my-video-merged.mp4
 ```
 
 #### Step 2: Process the Merged Video
-Use the resulting `my-video-merged.mp4` as the input for the entire [[High-Quality Subtitle Workflow|SubtitleWorkflowHighQuality]].
+Use the resulting `my-video-merged.mp4` as the input for the entire [[Subtitle Creation Workflow|SubtitleCreationWorkflow]].
 
 #### Step 3: Manually Split the Final Subtitle File
 Unlike the `.vseq` method, the tool will only output a single `.srt` file for the merged video. You must then manually split it using the `as.cfs` command:
