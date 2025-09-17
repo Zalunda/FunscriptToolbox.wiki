@@ -59,12 +59,15 @@ The tool builds its final configuration for any given video by starting with the
     *   **Function:** This file defines **all possible workers** and shared objects for the entire system. In the new workflow philosophy, nearly all workers in this file are set to `"Enabled": false`. It serves as a complete library of available processing steps.
 
 2.  **The subfolder "Override" Config File:** (`--FSTB-SubtitleGenerator.override.config`)
-    *   **Location:** Inside a workflow subdirectory (e.g., `Staging/` or `HQWorkflow/`).
+    *   **Location:** Inside a workflow subdirectory (e.g., `Staging/` or `ManualHQWorkflow/`).
     *   **Function:** This file is used to **tweak** the base configuration. It typically contains a list of workers with `"Enabled": true` to activate a specific pipeline. It can also change parameters or point `TranscriberClone` workers to different sources. This is the primary mechanism you will use.
 
 3.  **The subfolder "Replace" Config File:** (`--FSTB-SubtitleGenerator.config`)
-    *   **Location:** Inside a workflow subdirectory (e.g., `Staging/` or `HQWorkflow/`).
-    *   **Function:** If you place a file with the same name as the original in a subdirectory, it **completely replaces** the base template for that folder and any folders inside it. This is an advanced feature for creating entirely separate, self-contained projects.
+    *   **Location:** Inside a workflow subdirectory (e.g., `CustomWorkflow/`).
+    *   **Function:** If you place a file with the same name as the original in a subdirectory, it **completely replaces** the base template for that folder and any folders inside it.
+    *   **Use Cases:**
+        *   **Creating a fundamentally different workflow:** Ideal for a large project that needs its own unique set of workers, AI models, or prompts without affecting your default setup.
+        *   **Safely testing changes to the master config:** You can copy the main `--FSTB-SubtitleGenerator.config` into a test project's subfolder, experiment with new settings in that isolated "sandbox," and once you are satisfied with the results, copy your modified version back to the root directory to apply the changes globally. This allows you to develop and validate a new configuration without breaking your primary workflow.
 
 #### The Rules of Precedence (From Lowest to Highest)
 
@@ -72,7 +75,7 @@ The final configuration for any video is determined by applying settings in this
 
 1.  **Base Config:** The tool loads the main `--FSTB-SubtitleGenerator.config` template from the root directory.
 2.  **Path Traversal (Top to Bottom):** The tool scans each directory from the base config's folder down to the video's folder. In *each* directory, it applies:
-    a. **Folder Name Source Language Shortcut:** A folder name with valid language in bracket sets the source language (ex. `[es]` => same as having an override file with SourceLanguage = "es").
+    a. **Folder Name Source Language Shortcut:** A folder name with a valid language in brackets sets the source language (ex., `[es]` => same as having an override file with SourceLanguage = "es").
     b. **New Root Config:** If a new root config is found, the current configuration is **replaced**.
     c. **Override Config:** If an `override.config` file is found, its settings are **merged** on top of the current configuration. This is how the workflow is activated.
 3.  **File Name Language Shortcut:** A language code in the video filename itself (e.g., `my-video [es].mp4`) has the final say.
@@ -92,13 +95,13 @@ C:\FSTB-CreateSubtitles\
 │       └── MyNewScene.mp4
 │
 └── ManualHQWorkflow\
-    ├── --FSTB-SubtitleGenerator.override.config  (Expect timings in manual-edit file, clone it as `timings`, execute singlevad-ai, clone it as `voice-texts` then do visual analysis, AI translations and arbiter workflow)
+    ├── --FSTB-SubtitleGenerator.override.config  (Expect timings in manual-edit file, clone it as `timings`, execute singlevad-ai, clone it as `voice-texts`, then do visual analysis, AI translations, and arbiter workflow)
     └── A_Scene_I_Like_Video\
         └── A_Scene_I_Like.mp4
 
 │
 └── AutomaticHQWorkflow\
-    ├── --FSTB-SubtitleGenerator.override.config  (clone full-ai as `timings` and `voice-texts` then do visual analysis, AI translations and arbiter workflow)
+    ├── --FSTB-SubtitleGenerator.override.config  (clone full-ai as `timings` and `voice-texts` then do visual analysis, AI translations, and arbiter workflow)
     └── A_Scene_I_Like_Video\
         └── A_Scene_I_Like.mp4
 </pre>
@@ -161,14 +164,14 @@ Now, if you need to change the Whisper model or path, you only have to do it in 
 
 The `Workers` array is the most important part of the configuration. It is a list that defines the step-by-step pipeline for processing your video.
 
-*   **Sequential Execution:** The workers are executed **strictly in the order they are listed** in the array. This is fundamental. A worker that needs data from another worker must be placed *after* it in the list.
+*   **Sequential Execution:** The workers are executed **strictly in the order they are listed** in the array. This is fundamental. A worker who needs data from another worker must be placed *after* it in the list.
 
 *   **Producer/Consumer Model:** The entire system is built on a principle where workers **produce** data (collections of timed items with metadata) and other workers **consume** that data by referencing it.
 
     For example, here is a simplified data flow:
     1.  An `AudioExtractorFromVideo` worker **produces** an audio track and gives it the `AudioExtractionId: "audio"`.
     2.  A `TranscriberAudioFull` worker **consumes** the audio track by referencing `SourceAudioId: "audio"`. It then **produces** a transcription object with `TranscriptionId: "full-whisper"`. The items inside this object contain the actual transcribed words in a metadata field named `VoiceText`.
-    3.  A `TranscriberImageAI` worker (configured as `onscreentext`) is set to **consume** timed items that have a `GrabOnScreenText` metadata field (which you add manually). It then **produces** a new transcription object (`TranscriptionId: "onscreentext"`) where its items have the OCR result stored in an `OnScreenText` metadata field.
+    3.  A `TranscriberImageAI` worker (configured as `on-screen-text`) is set to **consume** timed items that have a `GrabOnScreenText` metadata field (which you add manually). It then **produces** a new transcription object (`TranscriptionId: "onscreentext"`) where its items have the OCR result stored in an `OnScreenText` metadata field.
     4.  Finally, a `TranslatorGoogleV1API` worker **consumes** the `full-whisper` transcription. It is configured to look inside the items for metadata fields like `VoiceText` (or `OnScreenText`), translate their values, and then **produce** a new translation object where its items have the result stored in a `TranslatedText` metadata field.
 
 This chain of dependencies, linking producers and consumers via unique IDs and specific metadata keys, is what forms the workflow.
